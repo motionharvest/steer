@@ -392,5 +392,73 @@
   "handled": [],
   "outline": "",
   "reply": false
+ },
+ {
+  "words": "I've been thinking about cleaning the sides of the house.",
+  "before": "",
+  "tasks": [
+   {
+    "title": "Bring the ESP32 web server tutorial back up and go through it",
+    "state": "done"
+   },
+   {
+    "title": "Show the temperature reading on the ESP32 page",
+    "state": "done"
+   }
+  ],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": true
+ },
+ {
+  "words": "Well, don't want it to do anything just yet. Let's keep it the way that it is. I haven't I I'm I'm just newly thinking about what the possibilities are.",
+  "before": "Well, okay, so I think think that maybe a socket server would be good a good thing to do. (Steer said back: A socket server would let the board push updates without waiting for page reloads. Would you want it to stream the temperature, or control the LEDs?)",
+  "tasks": [
+   {
+    "title": "Bring the ESP32 web server tutorial back up and go through it",
+    "state": "done"
+   },
+   {
+    "title": "Show the temperature reading on the ESP32 page",
+    "state": "done"
+   }
+  ],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": true
+ },
+ {
+  "words": "Well, okay, so I think think that maybe a socket server would be good a good thing to do.",
+  "before": "I've been thinking about cleaning the sides of the house.",
+  "tasks": [
+   {
+    "title": "Bring the ESP32 web server tutorial back up and go through it",
+    "state": "done"
+   },
+   {
+    "title": "Show the temperature reading on the ESP32 page",
+    "state": "done"
+   }
+  ],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": true
+ },
+ {
+  "words": "Cool, it's working.",
+  "before": "",
+  "tasks": [
+   {
+    "title": "Put the LED buttons page back on the ESP32",
+    "state": "done"
+   }
+  ],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": true
  }
 ]

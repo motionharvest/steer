@@ -876,6 +876,8 @@ fn settle_whole(worker: std::sync::Weak<Worker>, floor: Arc<Floor>, call: std::s
 /// Makes a task of what the person said they want, once they have been quiet
 /// for [`wants::WAIT`] (see [`crate::wants`]). It starts as any request does.
 fn start_wants(worker: std::sync::Weak<Worker>, floor: Arc<Floor>, call: std::sync::Weak<OnCall>, mut ask: wants::Ask, mut talk: wants::Ask, emit: Sink) {
+    // Questions about what to say back that Haiku has left unanswered in a row.
+    let mut unanswered = 0;
     while let (Some(w), Some(c)) = (worker.upgrade(), call.upgrade()) {
         let next = if c.quiet() { Next::Nothing } else { floor.still().map_or(Next::Nothing, |quiet| c.wants.next(quiet)) };
         match next {
@@ -898,7 +900,25 @@ fn start_wants(worker: std::sync::Weak<Worker>, floor: Arc<Floor>, call: std::sy
             Next::AskReply { version, said, handled, before } => {
                 let tasks: Vec<(String, String)> = intent_view(&w.tasks()).into_iter().map(|t| (t.title, t.state)).collect();
                 let reply = wants::replied(&mut talk, &wants::chat_question(&said, &handled, &before, &tasks, &c.trace.outline()));
-                c.wants.reply(version, reply.unwrap_or_default());
+                match reply {
+                    // Every answer is kept, a silent one too, so it can be seen why Steer said nothing.
+                    Some(reply) => {
+                        unanswered = 0;
+                        if reply.is_empty() {
+                            emit(json!({ "type": "chat", "text": "", "to": said }));
+                        }
+                        c.wants.reply(version, reply);
+                    }
+                    // It is asked again, three times at most.
+                    None => {
+                        unanswered += 1;
+                        emit(json!({ "type": "error", "where": "chat", "message": "Haiku did not say what to say back." }));
+                        if unanswered >= 3 {
+                            unanswered = 0;
+                            c.wants.reply(version, String::new());
+                        }
+                    }
+                }
                 continue;
             }
             Next::Say(text) => {
