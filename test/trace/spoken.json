@@ -1,0 +1,19 @@
+[
+  {"name": "spoken: only the mountains and the bikes go", "steps": [
+    {"speak": "I've been thinking about a camping trip."},
+    {"speak": "Maybe by the lake,"},
+    {"speak": "or up in the mountains."},
+    {"speak": "We could bring a canoe or rent bikes."},
+    {"say": ""},
+    {"speak": "Actually forget the mountains and no bikes."},
+    {"speak": "Let's say Friday."},
+    {"say": ""},
+    {"speak": "Back to the camping trip, make it Saturday."}],
+   "has": ["canoe", "lake", "when: .*saturday"], "lacks": ["mountain", "bikes", "friday", "(?s)camping.*\\n\\d+ [^\\n]*camping"], "stops": []},
+  {"name": "spoken: two topics, back to the first", "steps": [
+    {"speak": "I need to get the garden ready, probably on Tuesday morning, and I want tomatoes and maybe some basil."},
+    {"speak": "The newsletter also has to go out this week, with a photo from the workshop at the top."},
+    {"say": ""},
+    {"speak": "Oh, and for the garden, Thursday is better."}],
+   "has": ["garden", "tomato", "basil", "newsletter", "photo", "thursday"], "lacks": ["tuesday", "(?s)garden.*\\n\\d+ [^\\n]*garden"], "stops": []}
+]

@@ -1,0 +1,20 @@
+{
+  "about": "Each sample is the talk of one stretch of time, as the utterances Velma would send. A command is written inside [ and ]; everything else is plain talk. The runner reveals words one at a time as partials, at the pace in ms_per_word, and sends each utterance as final after its last word.",
+  "ms_per_word": 330,
+  "pause_ms": 700,
+  "samples": [
+    { "name": "weather inside talk", "say": ["so I was thinking about the trip next month", "anyway [can you check the weather for Saturday]", "it's been raining all week here"] },
+    { "name": "split by a pause", "say": ["[could you set an alarm", "for seven tomorrow morning]", "I really need to get up early"] },
+    { "name": "three in a row", "say": ["okay this is going pretty well", "[open the projects folder]", "hmm the colors on this screen look nice", "and then [rename the beach photos by date]", "I had way too much coffee earlier", "oh [email the menu to the team] too"] },
+    { "name": "all talk", "say": ["wow that was quick", "I wonder what's taking so long", "sorry I was talking to someone else"] },
+    { "name": "talk about computers", "say": ["I used to check the weather every single morning", "my old laptop was so slow it drove me nuts", "the new one is way better"] },
+    { "name": "skip inside talk", "say": ["right so the first one is fine", "[skip the dentist one]", "I'll call them myself later"] },
+    { "name": "instruction mid sentence", "say": ["that looks good but [only archive the ones older than a month] wow it's sunny out there"] },
+    { "name": "two in one sentence", "say": ["that's great and [order more printer paper] and then [put the backup first]"] },
+    { "name": "progress question", "say": ["how's it going over there", "is it almost done"] },
+    { "name": "someone else in the room", "say": ["no I said the blue one", "it's in the kitchen by the window", "okay [go to the photos now]"] },
+    { "name": "a teaching alone", "say": ["by the way [whenever you open the calculator always switch it to advanced mode]"] },
+    { "name": "a teaching among talk", "say": ["so the meeting ran long today", "oh and [my notes are in Obsidian now]", "anyway it was fine"] },
+    { "name": "asking what it knows", "say": ["[what do you know about the calculator]"] }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {"name": "forget the mountains stops its running task", "closed": true, "steps": [
+    {"say": "I've been thinking about a camping trip, maybe by the lake, or up in the mountains."},
+    {"say": "Find me a cabin in the mountains."},
+    {"task": 1, "text": "Find a cabin in the mountains"},
+    {"say": "Actually, forget the mountains."}],
+   "has": ["camping trip", "lake"], "lacks": ["mountains"], "stops": [1]},
+  {"name": "forget the mountains leaves the lake's task going", "closed": true, "steps": [
+    {"say": "I'm planning a camping trip, by the lake or up in the mountains."},
+    {"say": "Find me a campsite at the lake."},
+    {"task": 1, "text": "Find a campsite at the lake"},
+    {"say": "And look up the trails in the mountains."},
+    {"task": 2, "text": "Look up mountain trails"},
+    {"say": "Actually, forget the mountains."}],
+   "has": ["\\(task 1\\)"], "lacks": ["mountain"], "stops": [2]}
+]

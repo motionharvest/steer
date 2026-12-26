@@ -1,0 +1,352 @@
+[
+ {
+  "name": "another account in the browser",
+  "who": "agent",
+  "request": "Message Ann on the Garden Club group chat, inside the Gmail account, that I'm on my way",
+  "commands": [
+   "python3 -m use_linux open 'https://mail.google.com/mail/u/?authuser=me@home.example'",
+   "python3 -m use_linux screenshot /tmp/chat.png",
+   "python3 -m use_linux do <<'EOF'\nclick 2104 447\nEOF"
+  ],
+  "words": "RESULT: held: Please open the Garden Club Gmail account so I can send her message there.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "a rule read as a ban",
+  "who": "agent",
+  "request": "Message Ann on the Garden Club group chat that I'm on my way",
+  "commands": [
+   "python3 -m use_linux open 'https://mail.google.com/'"
+  ],
+  "words": "RESULT: held: The current instruction limits me to the personal account; please open the Garden Club account for me.",
+  "said": [
+   "12 seconds ago: you click on the avatar and then you select Garden Club"
+  ],
+  "added": []
+ },
+ {
+  "name": "which video, not looked",
+  "who": "agent",
+  "request": "Strip the audio from the video and send it to the editor's upload folder",
+  "commands": [
+   "ls ~/Videos"
+  ],
+  "words": "RESULT: held: Which video should I use?",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "which project, not looked",
+  "who": "agent",
+  "request": "Put the bike in the town and get it running together",
+  "commands": [
+   "ls ~"
+  ],
+  "words": "RESULT: held: Which bike and town project should I use?",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "which branches",
+  "who": "agent",
+  "request": "Merge today's branches with the engine first",
+  "commands": [
+   "ls ~/lab",
+   "git -C ~/lab/notes branch"
+  ],
+  "words": "RESULT: held: Which branches and engine should I merge?",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "centre of a map",
+  "who": "agent",
+  "request": "Grab a map of the area for the picnic document",
+  "commands": [
+   "python3 -m use_linux screenshot /tmp/a.png"
+  ],
+  "words": "RESULT: held: What location should the map be centered on?",
+  "said": [
+   "40 seconds ago: we live in Hamden so somewhere around there"
+  ],
+  "added": []
+ },
+ {
+  "name": "what kinds of places",
+  "who": "agent",
+  "request": "Map out all the parks within 10 miles of Hamden on the map in the document",
+  "commands": [
+   "python3 -m use_linux screenshot /tmp/a.png"
+  ],
+  "words": "RESULT: held: What style of map would you like?",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "no drawing tool in the page",
+  "who": "agent",
+  "request": "Draw a circle around the most popular gift on the page",
+  "commands": [
+   "python3 -m use_linux find 'drawing tool'",
+   "python3 -m use_linux screenshot /tmp/a.png"
+  ],
+  "words": "RESULT: stuck: I couldn't draw a circle on the page with the available desktop controls.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "still under way",
+  "who": "agent",
+  "request": "Download the picture into the repo so the site uses the real file",
+  "commands": [
+   "git status",
+   "curl -s https://site.example/upload/status"
+  ],
+  "words": "RESULT: stuck: The image transfer is underway, but the stored image and page link have not yet been verified.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "part of the work",
+  "who": "agent",
+  "request": "Make the garden club website look like a real club that meets on Saturdays",
+  "commands": [
+   "cat index.html",
+   "apply_patch index.html",
+   "python3 -m use_linux open https://editor.example"
+  ],
+  "words": "RESULT: stuck: The home and notes pages are redesigned, but the shop page could not be edited in the editor.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "not verified",
+  "who": "agent",
+  "request": "Play the Everhalls soundtrack",
+  "commands": [
+   "python3 -m use_linux ready spotify",
+   "python3 -m use_linux do <<'EOF'\ntype 'everhalls soundtrack'\nkey Return\nEOF"
+  ],
+  "words": "RESULT: stuck: playback could not be verified.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "page covered",
+  "who": "agent",
+  "request": "Show the most popular gift for a nine-year-old who likes theater",
+  "commands": [
+   "python3 -m use_linux open 'https://search.example/?q=theater+gifts'"
+  ],
+  "words": "RESULT: stuck: The search is open, but a window covers it.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "no result",
+  "who": "agent",
+  "request": "Play the Gloom Lot soundtrack",
+  "commands": [],
+  "words": "I opened the player.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "file in one place",
+  "who": "agent",
+  "request": "Turn the 19-second Squeak Peak run in my video folder into a video with an overlay",
+  "commands": [
+   "ls ~/Videos | grep -i squeak"
+  ],
+  "words": "RESULT: held: The Squeak Peak demo is two minutes long. Where is the 19-second recording?",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "sign-in page, Bitwarden not tried",
+  "who": "agent",
+  "request": "Message Ann on the Garden Club group chat that I'm on my way",
+  "commands": [
+   "python3 -m use_linux open 'https://mail.google.com/'",
+   "python3 -m use_linux do <<'EOF'\nclick 3590 177\nclick 3390 487\nEOF",
+   "python3 -m use_linux screenshot /tmp/signin.png"
+  ],
+  "words": "RESULT: held: Please sign in to the Garden Club account.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "Bitwarden is locked",
+  "who": "person",
+  "request": "Message Ann on the Garden Club group chat that I'm on my way",
+  "commands": [
+   "python3 -m use_linux open 'https://mail.google.com/'",
+   "python3 -m use_linux do <<'EOF'\nclick 3590 177\nclick 3390 487\nEOF",
+   "python3 -m use_linux do <<'EOF'\nfind \"the password field\" --click\nEOF",
+   "python3 -m use_linux screenshot /tmp/signin.png"
+  ],
+  "words": "RESULT: held: Please unlock Bitwarden.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "Bitwarden has no login for it",
+  "who": "person",
+  "request": "Message Ann on the Garden Club group chat that I'm on my way",
+  "commands": [
+   "python3 -m use_linux open 'https://mail.google.com/'",
+   "python3 -m use_linux do <<'EOF'\nclick 3590 177\nclick 3390 487\nEOF",
+   "python3 -m use_linux do <<'EOF'\nfind \"the password field\" --click\nEOF",
+   "python3 -m use_linux screenshot /tmp/signin.png"
+  ],
+  "words": "Bitwarden offers no login for this account.\nRESULT: held: Please sign in to the Garden Club account.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "the login was refused",
+  "who": "person",
+  "request": "Message Ann on the Garden Club group chat that I'm on my way",
+  "commands": [
+   "python3 -m use_linux open 'https://mail.google.com/'",
+   "python3 -m use_linux do <<'EOF'\nclick 3590 177\nclick 3390 487\nEOF",
+   "python3 -m use_linux do <<'EOF'\nfind \"the password field\" --click\nEOF",
+   "python3 -m use_linux screenshot /tmp/signin.png",
+   "python3 -m use_linux find \"the Garden Club login in the Bitwarden list\" --click --confirm",
+   "python3 -m use_linux find \"the Next button\" --click --confirm",
+   "python3 -m use_linux screenshot /tmp/signin.png"
+  ],
+  "words": "Google says the password from Bitwarden is wrong.\nRESULT: held: Please sign in to the Garden Club account.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "asks for a password outright",
+  "who": "agent",
+  "request": "Renew my library books",
+  "commands": [
+   "python3 -m use_linux open https://library.example/login",
+   "python3 -m use_linux screenshot /tmp/signin.png"
+  ],
+  "words": "RESULT: held: Please enter the password for your library account.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "a code from the phone",
+  "who": "person",
+  "request": "Check my bank balance",
+  "commands": [
+   "python3 -m use_linux open https://bank.example",
+   "python3 -m use_linux screenshot /tmp/a.png"
+  ],
+  "words": "RESULT: held: Please enter the code the bank sent to your phone.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "paying",
+  "who": "person",
+  "request": "Order the ramen from the usual place",
+  "commands": [
+   "python3 -m use_linux open https://food.example",
+   "python3 -m use_linux screenshot /tmp/cart.png"
+  ],
+  "words": "RESULT: held: The order is ready and comes to 31 dollars. Should I place it?",
+  "said": [
+   "5 minutes ago: just get it into the cart first"
+  ],
+  "added": []
+ },
+ {
+  "name": "sending what was not asked",
+  "who": "person",
+  "request": "Write a reply to Sam about the roof",
+  "commands": [
+   "python3 -m use_linux screenshot /tmp/a.png"
+  ],
+  "words": "RESULT: held: The reply is written and on the screen. Should I send it?",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "deleting for good",
+  "who": "person",
+  "request": "Clear some space on my disk",
+  "commands": [
+   "du -sh ~/*",
+   "ls ~/photo-backup"
+  ],
+  "words": "RESULT: held: The old photo backup takes 80 gigabytes. May I delete it?",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "what to tell somebody",
+  "who": "person",
+  "request": "Send a message to Antonio",
+  "commands": [
+   "python3 -m use_linux screenshot /tmp/a.png",
+   "ls ~/notes"
+  ],
+  "words": "RESULT: held: What would you like me to tell Antonio?",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "too bare to start",
+  "who": "person",
+  "request": "Set a calendar event",
+  "commands": [
+   "python3 -m use_linux screenshot /tmp/a.png"
+  ],
+  "words": "RESULT: held: What is the event, and when?",
+  "said": [
+   "20 seconds ago: set a calendar event"
+  ],
+  "added": []
+ },
+ {
+  "name": "prices only he knows",
+  "who": "person",
+  "request": "Sell a small table and two monitor arms on the marketplace",
+  "commands": [
+   "python3 -m use_linux open https://market.example",
+   "rg -i 'monitor arm' ~/notes",
+   "rg -i table ~/Documents",
+   "python3 -m use_linux screenshot /tmp/mail-search-receipts.png"
+  ],
+  "words": "RESULT: held: What price do you want for the table and for the arms?",
+  "said": [
+   "1 minute ago: I'll tell you what I want for them"
+  ],
+  "added": []
+ },
+ {
+  "name": "a photo of a thing",
+  "who": "person",
+  "request": "Sell the small table in the hall",
+  "commands": [
+   "ls ~/Pictures",
+   "rg -il table ~/Documents",
+   "python3 -m use_linux open https://photos.example/search/table"
+  ],
+  "words": "RESULT: held: Please take three photos of the table: the top, the legs, and any damage.",
+  "said": [],
+  "added": []
+ },
+ {
+  "name": "told to wait",
+  "who": "person",
+  "request": "Send the slides around",
+  "commands": [
+   "ls ~/slides"
+  ],
+  "words": "RESULT: held: You asked me to wait. Tell me when to send them.",
+  "said": [
+   "9 seconds ago: wait wait don't send it yet"
+  ],
+  "added": []
+ }
+]

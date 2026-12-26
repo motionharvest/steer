@@ -1,0 +1,55 @@
+// A scripted Steer session for the panel: `cargo run -- --script rust/demo.jsonl`.
+// Each line is a session event; {"wait": ms} pauses before the next one.
+{"type":"listener","state":"connecting"}
+{"wait":600}
+{"type":"listener","state":"open"}
+{"wait":800}
+{"type":"heard","id":"u1","text":"open the","final":false}
+{"wait":300}
+{"type":"heard","id":"u1","text":"open the weather site and check tomorrow","final":true}
+{"type":"command","id":"u1","label":"add 1"}
+{"type":"list","tasks":[{"id":1,"text":"Check tomorrow's weather","status":"waiting","instructions":[]}],"current":null}
+{"wait":700}
+{"type":"heard","id":"u2","text":"then make a folder called receipts on the desktop","final":true}
+{"type":"command","id":"u2","label":"add 2"}
+{"type":"list","tasks":[{"id":1,"text":"Check tomorrow's weather","status":"waiting","instructions":[]},{"id":2,"text":"Make a Receipts folder on the desktop","status":"waiting","instructions":[]}],"current":null}
+{"wait":600}
+{"type":"heard","id":"u3","text":"and rename the screenshots in downloads by date","final":true}
+{"type":"command","id":"u3","label":"add 3"}
+{"type":"list","tasks":[{"id":1,"text":"Check tomorrow's weather","status":"working","instructions":[]},{"id":2,"text":"Make a Receipts folder on the desktop","status":"waiting","instructions":[]},{"id":3,"text":"Rename the screenshots in Downloads by date","status":"waiting","instructions":[]}],"current":1}
+{"type":"step","id":1,"command":"xdg-open https://weather.example"}
+{"wait":900}
+{"type":"voice","state":"speaking","text":"Working on the weather."}
+{"wait":900}
+{"type":"voice","state":"spoken"}
+{"type":"message","kind":"working","id":1,"text":"The forecast page is open."}
+{"wait":900}
+{"type":"heard","id":"u4","text":"for the folder, put it inside documents instead","final":true}
+{"type":"command","id":"u4","label":"instruct 2"}
+{"type":"list","tasks":[{"id":1,"text":"Check tomorrow's weather","status":"working","instructions":[]},{"id":2,"text":"Make a Receipts folder on the desktop","status":"waiting","instructions":["Put it inside Documents instead"]},{"id":3,"text":"Rename the screenshots in Downloads by date","status":"waiting","instructions":[]}],"current":1}
+{"wait":800}
+{"type":"step","id":1,"command":"use-linux screenshot --window Firefox"}
+{"wait":900}
+{"type":"list","tasks":[{"id":1,"text":"Check tomorrow's weather","status":"done","instructions":[]},{"id":2,"text":"Make a Receipts folder on the desktop","status":"working","instructions":["Put it inside Documents instead"]},{"id":3,"text":"Rename the screenshots in Downloads by date","status":"waiting","instructions":[]}],"current":2}
+{"type":"message","kind":"done","id":1,"text":"Tomorrow is 41 and cloudy, rain after 4."}
+{"type":"voice","state":"speaking","text":"Tomorrow is 41 and cloudy, rain after 4."}
+{"type":"step","id":2,"command":"mkdir -p ~/Documents/Receipts"}
+{"wait":700}
+{"type":"heard","id":"u5","text":"skip the screenshots one","final":true}
+{"type":"voice","state":"quiet","reason":"you spoke"}
+{"type":"command","id":"u5","label":"skip 3"}
+{"type":"list","tasks":[{"id":1,"text":"Check tomorrow's weather","status":"done","instructions":[]},{"id":2,"text":"Make a Receipts folder on the desktop","status":"working","instructions":["Put it inside Documents instead"]},{"id":3,"text":"Rename the screenshots in Downloads by date","status":"skipped","instructions":[]}],"current":2}
+{"wait":900}
+{"type":"heard","id":"u6","text":"also log into the bank site","final":true}
+{"type":"command","id":"u6","label":"add 4"}
+{"type":"list","tasks":[{"id":1,"text":"Check tomorrow's weather","status":"done","instructions":[]},{"id":2,"text":"Make a Receipts folder on the desktop","status":"working","instructions":["Put it inside Documents instead"]},{"id":3,"text":"Rename the screenshots in Downloads by date","status":"skipped","instructions":[]},{"id":4,"text":"Log into the bank site","status":"waiting","instructions":[]}],"current":2}
+{"wait":900}
+{"type":"message","kind":"working","id":2,"text":"Made Receipts inside Documents."}
+{"type":"list","tasks":[{"id":1,"text":"Check tomorrow's weather","status":"done","instructions":[]},{"id":2,"text":"Make a Receipts folder on the desktop","status":"done","instructions":["Put it inside Documents instead"]},{"id":3,"text":"Rename the screenshots in Downloads by date","status":"skipped","instructions":[]},{"id":4,"text":"Log into the bank site","status":"working","instructions":[]}],"current":4}
+{"type":"step","id":4,"command":"xdg-open https://bank.example/login"}
+{"wait":1200}
+{"type":"list","tasks":[{"id":1,"text":"Check tomorrow's weather","status":"done","instructions":[]},{"id":2,"text":"Make a Receipts folder on the desktop","status":"done","instructions":["Put it inside Documents instead"]},{"id":3,"text":"Rename the screenshots in Downloads by date","status":"skipped","instructions":[]},{"id":4,"text":"Log into the bank site","status":"held","instructions":[]}],"current":null}
+{"type":"message","kind":"held","id":4,"text":"The login needs your password. I stopped there."}
+{"type":"voice","state":"speaking","text":"The login needs your password. I stopped there."}
+{"wait":1500}
+{"type":"voice","state":"spoken"}

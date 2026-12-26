@@ -1,0 +1,12 @@
+[
+  {"name": "back to a topic, Friday becomes Saturday", "steps": [
+    {"say": "I want to go camping next Friday up by the lake."},
+    {"say": "Find me a campsite with a fire pit for under forty dollars a night."},
+    {"task": 1, "text": "Find a campsite with a fire pit under $40 a night"},
+    {"say": "Oh, and on the workshop slides, make the title bigger."},
+    {"task": 2, "text": "Make the title bigger on the workshop slides"},
+    {"done": 2},
+    {"say": "Back to the camping trip, make it Saturday."}],
+   "has": ["when: .*saturday", "\\(task 1\\)", "slides", "\\(task 2\\) \\(done\\)", "fire pit", "40|forty"],
+   "lacks": ["friday", "(?s)camping.*\\n\\d+ [^\\n]*camping"], "stops": []}
+]

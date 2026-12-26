@@ -1,0 +1,33 @@
+{
+  "list": {
+    "current": "a1",
+    "tasks": [
+      { "id": "a1", "title": "Open the inbox and archive old newsletters", "state": "working" },
+      { "id": "b2", "title": "Find a dentist open on Saturdays", "state": "waiting" },
+      { "id": "c3", "title": "Rename the photos from the beach trip", "state": "waiting" },
+      { "id": "d4", "title": "Back up the projects folder", "state": "waiting" }
+    ]
+  },
+  "samples": [
+    { "say": "skip that", "expect": [{ "type": "skip", "task": "a1" }] },
+    { "say": "forget the dentist one", "expect": [{ "type": "skip", "task": "b2" }] },
+    { "say": "never mind the photos", "expect": [{ "type": "skip", "task": "c3" }] },
+    { "say": "do the third one next", "expect": [{ "type": "move", "task": "c3", "to": "next" }] },
+    { "say": "put the backup first", "expect": [{ "type": "move", "task": "d4", "to": "first" }] },
+    { "say": "leave the dentist for last", "expect": [{ "type": "move", "task": "b2", "to": "last" }] },
+    { "say": "go to the photos now", "expect": [{ "type": "go_to", "task": "c3" }] },
+    { "say": "switch to the second one", "expect": [{ "type": "go_to", "task": "b2" }] },
+    { "say": "only archive the ones older than a month", "expect": [{ "type": "instruct", "task": "a1" }] },
+    { "say": "for the dentist, it has to take my insurance", "expect": [{ "type": "instruct", "task": "b2" }] },
+    { "say": "when you rename them, put the date first", "expect": [{ "type": "instruct", "task": "c3" }] },
+    { "say": "also order more printer paper", "expect": [{ "type": "add", "count": 1 }] },
+    { "say": "can you check the weather for Saturday and then set an alarm for seven", "expect": [{ "type": "add", "count": 2 }] },
+    { "say": "oh and add a reminder to call the plumber", "expect": [{ "type": "add", "count": 1 }] },
+    { "say": "hmm, I wonder what's taking so long", "expect": [] },
+    { "say": "wow, that was quick", "expect": [] },
+    { "say": "sorry, I was talking to someone else", "expect": [] },
+    { "say": "how's it going over there", "expect": [] },
+    { "say": "that's a nice shade of green", "expect": [] },
+    { "say": "okay, let me think about this for a second", "expect": [] }
+  ]
+}

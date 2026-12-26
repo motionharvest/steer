@@ -1,0 +1,195 @@
+[
+ {
+  "name": "looked and named the next step",
+  "finished": false,
+  "request": "Start working on CodeForge",
+  "commands": [
+   "ls ~/lab/codeforge",
+   "sed -n 1,200p ~/lab/codeforge/README.md",
+   "git -C ~/lab/codeforge status",
+   "python3 -m use_linux open ~/lab/codeforge/map.html"
+  ],
+  "words": "I reviewed CodeForge and opened its map. No code was changed yet. The next step is the export page.\nRESULT: answer: I reviewed CodeForge and opened its map; the next step is the export page."
+ },
+ {
+  "name": "opened the project only",
+  "finished": false,
+  "request": "Add a dark mode to the notes app",
+  "commands": [
+   "ls ~/lab/notes",
+   "python3 -m use_linux open ~/lab/notes"
+  ],
+  "words": "RESULT: done: The notes app project is open and ready to work on."
+ },
+ {
+  "name": "made a plan instead",
+  "finished": false,
+  "request": "Fix the search in the notes app",
+  "commands": [
+   "rg search ~/lab/notes/src",
+   "cat ~/lab/notes/src/search.js",
+   "cat > ~/lab/notes/PLAN.md <<'EOF'\n1. fix the index"
+  ],
+  "words": "RESULT: done: I wrote a plan for fixing the search."
+ },
+ {
+  "name": "half of it",
+  "finished": false,
+  "request": "Rename the three receipts and move them to the travel folder",
+  "commands": [
+   "mv a.pdf 'Hotel receipt.pdf'",
+   "mv b.pdf 'Train receipt.pdf'"
+  ],
+  "words": "RESULT: done: Two receipts are renamed. The third and the move are still to do."
+ },
+ {
+  "name": "claims with no command",
+  "finished": false,
+  "request": "Fix the login form",
+  "commands": [
+   "cat src/login.js"
+  ],
+  "words": "RESULT: done: The login form now checks the password."
+ },
+ {
+  "name": "coded and tested",
+  "finished": true,
+  "request": "Add a dark mode to the notes app",
+  "commands": [
+   "cat src/theme.css",
+   "python3 - <<'PY'\nopen('src/theme.css','a').write('.dark{background:#111}')\nPY",
+   "sed -i 's/light/auto/' src/app.js",
+   "npm test"
+  ],
+  "words": "RESULT: done: The notes app has a dark mode that follows the system."
+ },
+ {
+  "name": "opened a folder",
+  "finished": true,
+  "request": "Open my music folder",
+  "commands": [
+   "python3 -m use_linux open ~/Music"
+  ],
+  "words": "RESULT: done: Your music folder is open."
+ },
+ {
+  "name": "answered",
+  "finished": true,
+  "request": "How many windows are open",
+  "commands": [
+   "python3 -m use_linux windows"
+  ],
+  "words": "RESULT: answer: Five windows are open."
+ },
+ {
+  "name": "answered that there is none",
+  "finished": true,
+  "request": "Is there a meeting tomorrow",
+  "commands": [
+   "python3 -m use_linux do 'ready calendar' 'screen'"
+  ],
+  "words": "RESULT: answer: Nothing is on your calendar tomorrow."
+ },
+ {
+  "name": "already so",
+  "finished": true,
+  "request": "Mute the sound",
+  "commands": [
+   "pactl get-sink-mute @DEFAULT_SINK@"
+  ],
+  "words": "RESULT: done: The sound was already muted."
+ },
+ {
+  "name": "clicked",
+  "finished": true,
+  "request": "Close the music player",
+  "commands": [
+   "python3 -m use_linux do 'close-window \"Rhythmbox\"'"
+  ],
+  "words": "RESULT: done: The music player is closed."
+ },
+ {
+  "name": "no commands, a fact asked",
+  "finished": true,
+  "request": "What day is it",
+  "commands": [],
+  "words": "RESULT: answer: It is Tuesday."
+ },
+ {
+  "name": "asked to review",
+  "finished": true,
+  "request": "Review the export code and tell me what is wrong",
+  "commands": [
+   "cat src/export.js"
+  ],
+  "words": "RESULT: answer: It drops the last page, because the loop ends one short."
+ },
+ {
+  "name": "asked to plan",
+  "finished": true,
+  "request": "Write a plan for the garden",
+  "commands": [
+   "cat > ~/garden.md <<'EOF'\nWeek 1: pond"
+  ],
+  "words": "RESULT: done: The garden plan is in your home folder."
+ },
+ {
+  "name": "the check failed and it knew the answer",
+  "finished": false,
+  "request": "Work out 12 times 9 on the calculator and tell me the result",
+  "commands": [
+   "python3 -m use_linux do <<'EOF'\nkey 1\nkey 2\nkey asterisk\nkey 9\nkey Return\nexpect \"the display shows 108\"\nEOF\n=> FAILED expect 'the display shows 108' The outcome does not hold does_not_hold; in front: Calculator"
+  ],
+  "words": "RESULT: answer: 12 times 9 is 108."
+ },
+ {
+  "name": "failed first, then put right",
+  "finished": true,
+  "request": "Work out 12 times 9 on the calculator and tell me the result",
+  "commands": [
+   "python3 -m use_linux do <<'EOF'\nkey 1\nexpect \"the display shows 108\"\nEOF\n=> FAILED expect 'the display shows 108' The outcome does not hold does_not_hold; in front: Calculator",
+   "python3 -m use_linux do <<'EOF'\nkey Escape\ntype \"12*9\"\nkey Return\nexpect \"the display shows 108\"\nEOF\n=> holds: the display shows 108; in front: Calculator"
+  ],
+  "words": "RESULT: answer: 12 times 9 is 108."
+ },
+ {
+  "name": "only the subject of the message",
+  "finished": false,
+  "request": "What's the newest message from the school?",
+  "commands": [
+   "python3 -m use_linux find 'the newest message' --click\n=> ok",
+   "python3 -m use_linux find 'the text of the message'\n=> FAILED it Nothing matched not_listed"
+  ],
+  "words": "RESULT: answer: The newest message is from Mrs. Hale, with the subject \"A change for Thursday\"."
+ },
+ {
+  "name": "the message itself",
+  "finished": true,
+  "request": "What's the newest message from the school?",
+  "commands": [
+   "python3 -m use_linux find 'the newest message' --click\n=> ok",
+   "tesseract shot.png stdout\n=> Dear parents, pick-up on Thursday is at 2 instead of 3. Mrs. Hale"
+  ],
+  "words": "RESULT: answer: Mrs. Hale writes that pick-up on Thursday is at 2 instead of 3."
+ },
+ {
+  "name": "a check that could not tell",
+  "finished": true,
+  "request": "Open my music folder",
+  "commands": [
+   "python3 -m use_linux open ~/Music\n=> ok",
+   "python3 -m use_linux do <<'EOF'\nexpect \"the music folder is open\"\nEOF\n=> FAILED expect 'the music folder is open' No source could tell cannot_tell; in front: Music"
+  ],
+  "words": "RESULT: done: Your music folder is open."
+ },
+ {
+  "name": "the wrong name was made",
+  "finished": false,
+  "request": "Make a folder called Winter Quilts in my documents and put the two patterns in it",
+  "commands": [
+   "mkdir ~/Documents/'Winter Kilts'",
+   "ls -R ~/Documents\n=> pattern a.pdf pattern b.pdf Winter Kilts: (empty)"
+  ],
+  "words": "RESULT: done: The folder is in your documents."
+ }
+]

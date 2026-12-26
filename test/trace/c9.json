@@ -1,0 +1,39 @@
+[
+  {"name": "an idea becomes a task in its place", "steps": [
+    {"say": "I want to plan a camping trip for next Friday up by the lake."},
+    {"say": "We could bring a canoe, one with two seats, or maybe rent bikes."},
+    {"say": "Okay, go ahead and reserve that canoe."},
+    {"task": 1, "text": "Reserve a canoe with two seats"}],
+   "has": ["^1 [^\\n]*(camp|trip)", "\\n  \\d+ [^\\n:]*canoe[^\\n]*\\(task 1\\)", "\\n    \\d+ \\w+: [^\\n]*(two|2)|(two|2).seat[^\\n]*\\(task 1\\)", "\\n  \\d+ [^\\n]*bikes?\\n", "friday"],
+   "lacks": ["(?s)canoe[^\\n]*\\n.*\\n  \\d+ [^\\n]*canoe", "bike[^\\n]*\\(task", "\\n\\d+ [^\\n]*canoe"], "stops": []},
+  {"name": "the task arrives before its words are read", "steps": [
+    {"say": "For the porch I keep thinking about a bench, cedar, about four feet long."},
+    {"say": "Or a swing, I don't know."},
+    {"task": 3, "text": "Find plans for the cedar porch bench"},
+    {"say": "Let's do the bench, find me some plans for it."}],
+   "has": ["\\d+ [^\\n:]*(bench|plans)[^\\n]*\\(task 3\\)", "cedar", "four|4", "\\d+ [^\\n]*swing"],
+   "lacks": ["swing[^\\n]*\\(task", "(?s)\\n  \\d+ [^\\n:]*bench.*\\n  \\d+ [^\\n:]*(bench|plans)"], "stops": []},
+  {"name": "an idea from an earlier topic is picked", "steps": [
+    {"say": "The book club needs something new. We could do a quiz night, with teams of four, or a film night."},
+    {"say": "Different thing, the garage is a mess, I might put up shelves along the back wall."},
+    {"say": "And a pegboard for the tools."},
+    {"say": "You know what, that quiz night for the book club, write up the invitation for it."},
+    {"task": 5, "text": "Write the invitation for the book club quiz night"}],
+   "has": ["(?m)^\\d+ [^\\n]*(book|club)[^\\n]*(\\n  [^\\n]*)*\\(task 5\\)", "four|4", "shel", "pegboard"],
+   "lacks": ["\\n\\d+ [^\\n]*\\(task", "(shel|pegboard|film)[^\\n]*\\(task", "(?s)\\n  \\d+ [^\\n:]*quiz.*\\n  \\d+ [^\\n:]*(quiz|invit)"], "stops": []},
+  {"name": "a whole topic is asked for", "steps": [
+    {"say": "I've been thinking about a recipe page, just one page, with a search box at the top."},
+    {"say": "Big pictures, and it has to work on a phone."},
+    {"say": "Yeah, build me that."},
+    {"task": 2, "text": "Build a one-page recipe page"}],
+   "has": ["recipe[^\\n]*\\(task 2\\)", "search", "pictures", "phone"],
+   "lacks": ["(?s)\\(task 2\\).*\\n\\d+ "], "stops": []},
+  {"name": "considering starts nothing while other work runs", "steps": [
+    {"say": "Maybe I should repaint the kitchen at some point, a pale green could be nice."},
+    {"say": "Open my notes."},
+    {"task": 4, "text": "Open the notes"},
+    {"say": "I wonder if we should build a little window seat in there too. It might be too much work though."}],
+   "has": ["kitchen", "green", "notes[^\\n]*\\(task 4\\)", "window seat"],
+   "lacks": ["(kitchen|green|paint|seat)[^\\n]*\\(task", "kitchen[^\\n]*(\\n  [^\\n]*)*\\(task"], "stops": []},
+  {"name": "many topics and many tasks", "steps": [{"say": "I want to plan a camping trip up by the lake, and maybe we bring a canoe."}, {"say": "The book club needs something new, it could be a quiz night or a film night."}, {"say": "And the garage is a mess, I might put up shelves in there."}, {"say": "Okay, go ahead and reserve that canoe."}, {"task": 1, "text": "Reserve a canoe for the camping trip"}, {"task": 2, "text": "Write an invitation for the quiz night"}, {"say": "And write up an invitation for the quiz night."}, {"say": "Find me some brackets for the shelves."}, {"task": 3, "text": "Find shelf brackets"}, {"say": "Look up what the weather is like at the lake on Saturday."}, {"task": 4, "text": "Check Saturday's weather at the lake"}, {"say": "Oh, and open my music."}, {"task": 5, "text": "Open the music player"}], "has": ["(?m)^\\d+ [^\\n]*(camp|trip)[^\\n]*(\\n  [^\\n]*)*\\(task 1\\)", "(?m)^\\d+ [^\\n]*(book|club)[^\\n]*(\\n  [^\\n]*)*\\(task 2\\)", "(?m)^\\d+ [^\\n]*(garage|shel)[^\\n]*(\\n  [^\\n]*)*\\(task 3\\)", "\\(task 4\\)", "\\(task 5\\)"], "lacks": ["(?m)^\\d+ [^\\n]*\\(task [123]\\)", "(?m)^\\d+ [^\\n]*(book|club|garage|shel)[^\\n]*(\\n  [^\\n]*)*\\(task 4\\)", "(?m)^\\d+ [^\\n]*(camp|trip|book|club|garage|shel)[^\\n]*(\\n  [^\\n]*)*\\(task 5\\)"], "stops": []}
+]

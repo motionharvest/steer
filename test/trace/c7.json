@@ -1,0 +1,44 @@
+[
+  {"name": "a trip weighed out loud", "steps": [
+    {"say": "I've been thinking about a camping trip, maybe by the lake, or up in the mountains."},
+    {"say": "We could bring a canoe, or rent bikes when we get there."},
+    {"say": "It'd be nice if it was somewhere quiet, and I don't want to spend more than two hundred dollars."}],
+   "has": ["(?m)^\\d+ [^\\n]*camping", "lake", "mountain", "canoe", "bike", "quiet", "200|two hundred"],
+   "lacks": ["task \\d", "(?s)\\n\\d+ "], "stops": []},
+  {"name": "a feature thought through", "steps": [
+    {"say": "So what if the garden app had a page that shows what to plant each month?"},
+    {"say": "It could read the frost dates by itself, and maybe send a reminder the week before."},
+    {"say": "I kind of like the idea of drawing the beds from above too, like a little map."},
+    {"say": "Tomatoes would go in May, I think."}],
+   "has": ["garden", "month", "frost", "remind", "map|bed", "tomato[^\\n]*(\\n +\\d+ when:)? [^\\n]*may"],
+   "lacks": ["task \\d"], "stops": []},
+  {"name": "two topics and back", "steps": [
+    {"say": "The newsletter feels long to me. Maybe it opens with one short story instead of three."},
+    {"say": "And the shed, I keep wondering about painting it dark green, or just leaving the wood bare."},
+    {"say": "For the newsletter, a photo at the top might help too."}],
+   "has": ["(?m)^\\d+ [^\\n]*newsletter", "(?m)^\\d+ [^\\n]*(shed|paint)", "story", "green", "bare|wood", "(?s)newsletter.*photo.*(shed|green)"],
+   "lacks": ["task \\d", "(?s)newsletter.*\\n\\d+ [^\\n]*newsletter"], "stops": []},
+  {"name": "ideas with details of their own", "steps": [
+    {"say": "For the party I was picturing a taco bar, with a vegetarian option, and maybe a bonfire after dark."},
+    {"say": "Around twenty people, probably the second Saturday in June."}],
+   "has": ["party", "taco", "vegetarian", "bonfire", "20|twenty", "june"],
+   "lacks": ["task \\d", "(?s)\\n\\d+ "], "stops": []},
+  {"name": "one long ramble", "steps": [
+    {"say": "Okay so I've got this idea for a board game, it's about lighthouse keepers, and every player has a lamp, and the fog moves in each round, um, and I don't know, maybe you trade oil with each other, or maybe there's just one shared barrel, and a game should take about half an hour."}],
+   "has": ["game", "lighthouse", "lamp", "fog", "trade|oil", "shared|barrel", "half|30"],
+   "lacks": ["when: [^\\n]*(half|30)", "task \\d", "(?s)\\n\\d+ "], "stops": []},
+  {"name": "an idea beside a real request", "steps": [
+    {"say": "I'm thinking of redoing the reading corner, maybe a bigger lamp and a low shelf."},
+    {"say": "Open the budget spreadsheet."},
+    {"task": 1, "text": "Open the budget spreadsheet"},
+    {"say": "A round rug could work in that corner as well."}],
+   "has": ["(?s)(corner).*lamp", "shelf", "rug", "spreadsheet[^\\n]*\\(task 1\\)"],
+   "lacks": ["(lamp|shelf|rug|corner)[^\\n]*task"], "stops": []},
+  {"name": "talk about nothing stays out", "steps": [
+    {"say": "Um, okay, hang on a second."},
+    {"say": "Wow, that was quick."},
+    {"say": "I'm wondering about learning the cello this winter, maybe one lesson a week."},
+    {"say": "Sorry, what? No, it's on the counter."}],
+   "has": ["cello", "winter", "lesson|week"],
+   "lacks": ["counter", "quick", "hang on", "task \\d", "(?s)\\n\\d+ "], "stops": []}
+]

@@ -1,0 +1,17 @@
+[
+ {"name": "a detail said of a finished task is not crossed out", "steps": [
+   {"say": "I want to go camping next Friday, find me a campsite with a fire pit."},
+   {"task": 1, "text": "Find a campsite with a fire pit"}, {"done": 1}, {"found": 1, "text": "Pine Loop, 32 dollars a night"},
+   {"say": "Go back to the campsite, it should allow dogs too."}],
+  "has": ["(?m)dogs?( allowed)?[^(\\n]*$", "task 1\\)$|task 1\\)\\n"], "lacks": ["dog[^\\n]*\\(done\\)", "task 1\\) \\(done\\)"], "stops": [], "starts": 0},
+ {"name": "after Compact it is still there", "steps": [
+   {"say": "For the workshop slides, make the title bigger."},
+   {"task": 1, "text": "Make the title bigger on the workshop slides"}, {"done": 1},
+   {"say": "The title on the slides has to be blue as well."}, {"tidy": true}],
+  "has": ["blue"], "lacks": ["blue[^\\n]*\\(done\\)"], "stops": [], "starts": 0},
+ {"name": "a remark about finished work starts nothing", "steps": [
+   {"say": "I want to go camping next Friday, find me a campsite with a fire pit."},
+   {"task": 1, "text": "Find a campsite with a fire pit"}, {"done": 1}, {"found": 1, "text": "Pine Loop, 32 dollars a night"},
+   {"say": "That campsite was cheap."}],
+  "has": ["task 1\\)"], "lacks": ["cheap[^\\n]*\\(done\\)", "\\(task 2"], "stops": [], "starts": 0}
+]

@@ -1,0 +1,70 @@
+[
+  {"name": "forget the mountains, a choice still weighed", "steps": [
+    {"say": "I want to plan a camping trip, either up in the mountains or down by the lake."},
+    {"say": "If it's the mountains we'd need warmer sleeping bags."},
+    {"say": "You know what, forget the mountains."}],
+   "has": ["camping", "lake"], "lacks": ["mountain"], "stops": []},
+  {"name": "no bikes, an idea with details", "steps": [
+    {"say": "For Saturday in the park I'm thinking a picnic, and we could bring the bikes."},
+    {"say": "The bikes need new tires, and the small one needs a bell."},
+    {"say": "Hmm, no bikes. Just the picnic."}],
+   "has": ["picnic"], "lacks": ["bike", "tire", "bell"], "stops": []},
+  {"name": "scrap that, the task just asked for", "steps": [
+    {"say": "I'm getting the garage sorted this weekend. Find me some cheap shelving, under a hundred dollars."},
+    {"task": 1, "text": "Find cheap shelving under $100"},
+    {"say": "Also look up when the dump is open."},
+    {"task": 2, "text": "Look up when the dump is open"},
+    {"say": "Actually scrap that, I know when it's open."}],
+   "has": ["garage", "shelving[^\\n]*\\(task 1\\)"], "lacks": ["dump"], "stops": [2]},
+  {"name": "a dropped topic with two running tasks", "steps": [
+    {"say": "Let's do a surprise party for Dana. Find a bakery that does lemon cake."},
+    {"task": 1, "text": "Find a bakery that does lemon cake"},
+    {"say": "And for the party, look for a place with a garden we can rent."},
+    {"task": 2, "text": "Look for a place with a garden to rent for the party"},
+    {"say": "Separately, open my budget spreadsheet."},
+    {"task": 3, "text": "Open the budget spreadsheet"},
+    {"say": "We're not doing the party after all. Drop the whole thing."}],
+   "has": ["budget[^\\n]*\\(task 3\\)"], "lacks": ["party", "bakery", "cake", "garden"], "stops": [1, 2]},
+  {"name": "never mind a running task, by its name", "steps": [
+    {"say": "I need to get ready for the workshop. Print the handouts, and book a table for lunch at noon."},
+    {"task": 1, "text": "Print the handouts"}, {"task": 2, "text": "Book a table for lunch at noon"},
+    {"say": "Never mind the lunch table, we'll bring sandwiches."}],
+   "has": ["handouts[^\\n]*\\(task 1\\)"], "lacks": ["\\(task 2\\)"], "stops": [2]},
+  {"name": "both paths skip the same task", "steps": [
+    {"say": "Find a campsite by the lake for the camping trip next Friday."},
+    {"task": 1, "text": "Find a campsite by the lake for next Friday"},
+    {"skip": 1},
+    {"say": "Skip the campsite search."}],
+   "has": ["camping|friday"], "lacks": ["\\(task 1\\)"], "stops": []},
+  {"name": "keeps: forget it about something else", "steps": [
+    {"say": "Plan a hike in the mountains on Sunday. Find a trail that's under five miles."},
+    {"task": 1, "text": "Find a mountain trail under five miles"},
+    {"say": "Did you see where I put my keys? Oh forget it, they're right here."}],
+   "has": ["mountain", "trail[^\\n]*\\(task 1\\)"], "stops": []},
+  {"name": "keeps: I forgot the mountains photo", "steps": [
+    {"say": "I'm making a slideshow of our summer, with the mountains and the beach. Collect the beach pictures into a folder."},
+    {"task": 1, "text": "Collect the beach pictures into a folder"},
+    {"say": "Oh no, I forgot the mountains photo, the one with the red tent."}],
+   "has": ["mountain", "\\(task 1\\)"], "stops": []},
+  {"name": "keeps: only a detail changes", "steps": [
+    {"say": "Find me a hotel in Boston for the conference, two nights, under two hundred."},
+    {"task": 1, "text": "Find a hotel in Boston for two nights under $200"},
+    {"say": "No, not two nights, make it three."},
+    {"task": 1, "text": "Find a hotel in Boston for three nights under $200"}],
+   "has": ["\\(task 1\\)", "three|3"], "lacks": ["two nights|2 nights"], "stops": []},
+  {"name": "keeps: only a doubt", "steps": [
+    {"say": "For the lake trip, reserve a canoe with two seats."},
+    {"task": 1, "text": "Reserve a canoe with two seats"},
+    {"say": "I'm not so sure about the canoe, it might be too much with the kids. We'll see."}],
+   "has": ["canoe[^\\n]*\\(task 1\\)"], "stops": []},
+  {"name": "keeps: another person's words", "steps": [
+    {"say": "I'm planning a garden with tomatoes and a small pond. Look up how deep a pond has to be."},
+    {"task": 1, "text": "Look up how deep a pond has to be"},
+    {"say": "My neighbor told me to forget the pond, but he says that about everything I like."}],
+   "has": ["pond", "\\(task 1\\)", "tomato"], "stops": []},
+  {"name": "keeps: one thing swapped for another", "steps": [
+    {"say": "For the weekend away, find a campsite with a fire pit."},
+    {"task": 1, "text": "Find a campsite with a fire pit"},
+    {"say": "Actually not a campsite, a cabin. With a fire pit still."}],
+   "has": ["cabin[^\\n]*\\(task 1\\)", "fire pit"], "lacks": ["campsite"], "stops": []}
+]

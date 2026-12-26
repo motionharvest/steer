@@ -1,0 +1,88 @@
+[
+ {
+  "name": "inbox after a sign-in",
+  "done": true,
+  "request": "Message Ann on the Garden Club group chat",
+  "words": "Please sign in to the Garden Club account.",
+  "windows": [
+   "Inbox (1,736) - me@gardenclub.example - Garden Club Mail — Mozilla Firefox"
+  ]
+ },
+ {
+  "name": "through the sign-in pages",
+  "done": true,
+  "request": "Message Ann on the Garden Club group chat",
+  "words": "Please sign in to the Garden Club account.",
+  "windows": [
+   "Welcome — Mozilla Firefox",
+   "2-Step Verification — Mozilla Firefox",
+   "Inbox (12) - me@gardenclub.example - Garden Club Mail — Mozilla Firefox"
+  ]
+ },
+ {
+  "name": "asked to open the account",
+  "done": true,
+  "request": "Message Ann on the Garden Club group chat",
+  "words": "Please open the Garden Club Gmail account so I can send her message there.",
+  "windows": [
+   "Inbox (3) - me@gardenclub.example - Garden Club Mail — Mozilla Firefox"
+  ]
+ },
+ {
+  "name": "the sign-in page itself",
+  "done": false,
+  "request": "Message Ann on the Garden Club group chat",
+  "words": "Please sign in to the Garden Club account.",
+  "windows": [
+   "Sign in - Google Accounts — Mozilla Firefox",
+   "Welcome — Mozilla Firefox"
+  ]
+ },
+ {
+  "name": "another account",
+  "done": false,
+  "request": "Message Ann on the Garden Club group chat",
+  "words": "Please sign in to the Garden Club account.",
+  "windows": [
+   "Inbox (40) - me@home.example - Gmail — Mozilla Firefox"
+  ]
+ },
+ {
+  "name": "something else",
+  "done": false,
+  "request": "Message Ann on the Garden Club group chat",
+  "words": "Please sign in to the Garden Club account.",
+  "windows": [
+   "Screen Prompt 3",
+   "Colossal Squid - YouTube — Mozilla Firefox",
+   "Terminal"
+  ]
+ },
+ {
+  "name": "a question in words",
+  "done": false,
+  "request": "Send a message to Antonio",
+  "words": "What would you like me to tell Antonio?",
+  "windows": [
+   "Antonio - Chat — Mozilla Firefox"
+  ]
+ },
+ {
+  "name": "a permission",
+  "done": false,
+  "request": "Order the ramen",
+  "words": "The order comes to 31 dollars. Should I place it?",
+  "windows": [
+   "Your cart - Food — Mozilla Firefox"
+  ]
+ },
+ {
+  "name": "a file opened",
+  "done": true,
+  "request": "Make the slides shorter",
+  "words": "Please open the slides you mean.",
+  "windows": [
+   "Workshop.pptx - LibreOffice Impress"
+  ]
+ }
+]

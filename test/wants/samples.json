@@ -1,0 +1,282 @@
+[
+ {
+  "words": "I need a game to play. Do we have like checkers or minesweeper?",
+  "before": "",
+  "tasks": [],
+  "want": [
+   "game|checkers|minesweeper"
+  ],
+  "handled": []
+ },
+ {
+  "words": "I need a game to play.",
+  "before": "",
+  "tasks": [],
+  "want": [
+   "game"
+  ],
+  "handled": []
+ },
+ {
+  "words": "Man, I want to watch something funny.",
+  "before": "",
+  "tasks": [],
+  "want": [
+   "funny"
+  ],
+  "handled": []
+ },
+ {
+  "words": "I need the phone number of the pharmacy on Elm Street.",
+  "before": "",
+  "tasks": [],
+  "want": [
+   "pharmacy"
+  ],
+  "handled": []
+ },
+ {
+  "words": "I could use a timer for twenty minutes.",
+  "before": "",
+  "tasks": [],
+  "want": [
+   "timer"
+  ],
+  "handled": []
+ },
+ {
+  "words": "I want to see the photos from the beach trip.",
+  "before": "That was a nice summer.",
+  "tasks": [],
+  "want": [
+   "photo"
+  ],
+  "handled": []
+ },
+ {
+  "words": "Hmm. It is so quiet in here. I want some jazz on.",
+  "before": "",
+  "tasks": [],
+  "want": [
+   "jazz"
+  ],
+  "handled": []
+ },
+ {
+  "words": "I need to know how many cups are in a quart.",
+  "before": "",
+  "tasks": [],
+  "want": [
+   "cups"
+  ],
+  "handled": []
+ },
+ {
+  "words": "The poster looks nice. I need something to draw with on here.",
+  "before": "",
+  "tasks": [
+   {
+    "title": "Make the poster bigger",
+    "state": "done"
+   }
+  ],
+  "want": [
+   "draw"
+  ],
+  "handled": []
+ },
+ {
+  "words": "maybe we could go camping some day",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I'd love to build a birdhouse. With a green roof.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I need a game to play. Never mind.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I need a game to play. Oh wait, I found one.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I need a game to play.",
+  "before": "I need a game to play.",
+  "tasks": [
+   {
+    "title": "Open a game to play",
+    "state": "working"
+   }
+  ],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "The notes app needs a dark mode and I want the search to find old notes too.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I need a haircut.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I want a sandwich.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I need you to brush your teeth and get in bed.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "Dad, I want a snack.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "The search box is on the home page now. You need to test it on your phone. I need nothing else.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I really need to get back to work.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I'm not sure I want that. What if it were blue?",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "She wants a new bike for her birthday.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "That flight was cheap.",
+  "before": "",
+  "tasks": [
+   {
+    "title": "Find a flight to Boston",
+    "state": "done"
+   }
+  ],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "We might want a game for the party, or a film, I don't know yet.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I need to pick up milk on the way home.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I need to order new running shoes.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I want to send that email to Sam.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "Go faster.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I want to start listening again.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "Maybe we should go camping some day.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": []
+ },
+ {
+  "words": "I need some music on.",
+  "handled": [
+   "Open the calculator."
+  ],
+  "before": "",
+  "tasks": [
+   {
+    "title": "Open the calculator",
+    "state": "working"
+   }
+  ],
+  "want": [
+   "music"
+  ]
+ },
+ {
+  "words": "I need it for the taxes.",
+  "handled": [
+   "Open the calculator."
+  ],
+  "before": "",
+  "tasks": [
+   {
+    "title": "Open the calculator",
+    "state": "working"
+   }
+  ],
+  "want": []
+ }
+]

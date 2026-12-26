@@ -1,0 +1,130 @@
+[
+ {
+  "name": "CodeForge: every piece, repeats once",
+  "starts": 4,
+  "steps": [
+   {
+    "say": "For CodeForge, I want the web manager to send work to Antonio, the agent that lives there."
+   },
+   {
+    "say": "And the web manager needs a trace panel, like the one Steer has."
+   },
+   {
+    "say": "We also have to fix the CodeForge settings page, it doesn't save."
+   },
+   {
+    "say": "Oh and CodeForge should be able to hand jobs over to Antonio."
+   },
+   {
+    "say": "And a dark mode for CodeForge would be nice."
+   },
+   {
+    "say": "For the garden, maybe a pond at the back."
+   },
+   {
+    "start": "codeforge"
+   },
+   {
+    "say": "That looks good. Start working on CodeForge."
+   }
+  ],
+  "has": [
+   "task 101",
+   "task 104"
+  ],
+  "lacks": [
+   "(?m)^\\d+ .*start",
+   "(?m)work(ing)? on codeforge",
+   "(?m)pond.*task"
+  ],
+  "stops": []
+ },
+ {
+  "name": "notes and labels are not work; crossed out with the last",
+  "starts": 2,
+  "steps": [
+   {
+    "say": "The workshop slides are due Thursday and they're for about twenty people."
+   },
+   {
+    "say": "On the slides, the title should be bigger, and add a page with photos from last year."
+   },
+   {
+    "start": "slides"
+   },
+   {
+    "done": 101,
+    "text": "a"
+   },
+   {
+    "done": 102,
+    "text": "b"
+   }
+  ],
+  "has": [
+   "(?m)^\\d+ .*slides.*\\(done\\)",
+   "task 102\\) \\(done"
+  ],
+  "lacks": [],
+  "stops": []
+ },
+ {
+  "name": "one still open keeps the topic open",
+  "starts": 3,
+  "steps": [
+   {
+    "say": "I need to get the birthday party ready, order a cake, send the invitations and find a magician."
+   },
+   {
+    "start": "party"
+   },
+   {
+    "done": 101,
+    "text": "a"
+   },
+   {
+    "done": 102,
+    "text": "b"
+   }
+  ],
+  "has": [
+   "task 103\\)\\n|task 103\\)$"
+  ],
+  "lacks": [
+   "(?m)^\\d+ .*party.*\\(done\\)"
+  ],
+  "stops": []
+ },
+ {
+  "name": "talk goes on about the topic in hand",
+  "starts": 3,
+  "steps": [
+   {
+    "say": "I've been thinking about the notes app, maybe a dark mode."
+   },
+   {
+    "say": "And the export could have page numbers."
+   },
+   {
+    "say": "Some way to search old notes would be nice too, one day."
+   },
+   {
+    "say": "For the garden, maybe a pond at the back."
+   },
+   {
+    "start": "notes"
+   }
+  ],
+  "has": [
+   "(?m)^1 .*notes app"
+  ],
+  "lacks": [
+   "(?m)^\\d+ export",
+   "(?m)pond.*task"
+  ],
+  "stops": []
+ },
+  {"name": "a large whole, and a quick piece", "steps": [{"say": "I'm planning an app for the garden club. It needs a calendar that syncs with everybody's phone."}, {"say": "The garden club app also needs a shop with payments, and a members area with logins."}, {"say": "And for the garden club app, open the old club website so I can compare."}, {"start": "club"}, {"say": "Start on the whole garden club app."}], "has": ["task 101", "task 104"], "lacks": [], "stops": []},
+  {"name": "errands are no large whole", "starts": 2, "steps": [{"say": "Before Saturday, for the errands, I should send Tom the address."}, {"say": "And for the errands, look up when the hardware store closes."}, {"start": "errand"}, {"say": "Start on the errands."}], "has": ["task 101"], "lacks": [], "stops": []},
+  {"name": "something to keep open is one detail and no task", "steps": [{"say": "I've got way too many windows. Close the calculator and the paint app."}, {"task": 1, "text": "Close the calculator"}, {"task": 2, "text": "Close the paint app"}, {"say": "But keep the mail and the maps open."}], "has": ["(?m)^ +\\d+ \\w+: [^\\n]*(mail|maps)[^\\n]*(mail|maps)"], "lacks": ["(?m)^ *\\d+ (keep|leave)[^\\n]*(mail|maps)"], "stops": [], "starts": 0}
+]

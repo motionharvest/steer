@@ -1,0 +1,129 @@
+[package]
+name = "steer"
+version = "0.1.0"
+edition = "2021"
+description = "Steer: a voice-driven computer-use agent shown as a small pill near the top of the screen"
+default-run = "steer"
+
+[lib]
+path = "rust/lib.rs"
+
+[[bin]]
+name = "steer"
+path = "rust/main.rs"
+
+[[bin]]
+name = "listen"
+path = "rust/listen.rs"
+
+[[bin]]
+name = "voice"
+path = "rust/voice_main.rs"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "x11", "default_fonts"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+ureq = { version = "2", features = ["json"] }
+regex = "1"
+libc = "0.2"
+x11rb = { version = "0.14", features = ["randr", "render", "shape", "xfixes", "xinput"] }
+# Only for its clipboard, which eframe leaves out: a key is pasted from another program.
+egui-winit = { version = "0.38", default-features = false, features = ["clipboard", "x11"] }
+raw-window-handle = "0.6"
+tungstenite = { version = "0.30", features = ["native-tls"] }
+signal-hook = "0.4"
+sonora = "0.3"
+keyring = { version = "3", default-features = false, features = ["async-secret-service", "async-io", "crypto-rust"] }
+
+[[test]]
+name = "worker"
+path = "test/worker.rs"
+
+[[test]]
+name = "tidy"
+path = "test/tidy.rs"
+
+[[test]]
+name = "beside"
+path = "test/beside.rs"
+
+[[example]]
+name = "intent_samples"
+path = "test/intent/run.rs"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[[example]]
+name = "flag_samples"
+path = "test/flag/run.rs"
+
+[[example]]
+name = "read_samples"
+path = "test/read/run.rs"
+
+[[example]]
+name = "still_drive"
+path = "test/still/drive.rs"
+
+[[example]]
+name = "size_samples"
+path = "test/size/run.rs"
+
+[[example]]
+name = "act_times"
+path = "test/act/run.rs"
+
+[[example]]
+name = "account_samples"
+path = "test/accounts/run.rs"
+
+[[example]]
+name = "memory_samples"
+path = "test/memory/run.rs"
+
+[[test]]
+name = "trace_reading"
+path = "test/trace/run.rs"
+test = false
+harness = false
+
+[[test]]
+name = "judge"
+path = "test/judge/run.rs"
+test = false
+harness = false
+
+[[example]]
+name = "call_samples"
+path = "test/call/run.rs"
+
+[[example]]
+name = "tools_real"
+path = "test/tools/run.rs"
+
+[[example]]
+name = "want_samples"
+path = "test/wants/run.rs"
+
+[[example]]
+name = "whole_samples"
+path = "test/whole/run.rs"
+
+[[example]]
+name = "agreed_samples"
+path = "test/agreed/run.rs"
+
+[[test]]
+name = "tidying"
+path = "test/tidy/run.rs"
+test = false
+harness = false
+
+[[example]]
+name = "link_samples"
+path = "test/link/run.rs"

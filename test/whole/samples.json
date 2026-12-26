@@ -1,0 +1,553 @@
+[
+ {
+  "words": [
+   "Set an alarm for seven forty five.",
+   "And call it swimming."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Set an alarm for seven",
+    "added": [
+     "forty five"
+    ]
+   },
+   {
+    "title": "Set an alarm called swimming",
+    "added": []
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     "45|forty",
+     "swimming"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Email the team that lunch is at noon.",
+   "No wait, make it one."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Email the team that lunch is at noon",
+    "added": [
+     "make it one"
+    ]
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1
+    ],
+    [
+     "one|1",
+     "lunch",
+     "team"
+    ],
+    [
+     "noon"
+    ]
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Make a playlist named Slow Sunday.",
+   "Add the four new songs to it.",
+   "Actually name it Quiet Rain."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Quiet rein",
+    "added": []
+   },
+   {
+    "title": "Add the four new songs to the Slow Sunday playlist",
+    "added": []
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     "quiet rain",
+     "four|4",
+     "songs",
+     "playlist"
+    ],
+    [
+     "slow sunday",
+     "rein"
+    ]
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Turn the volume down to thirty.",
+   "Look up when the museum opens tomorrow."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Turn the volume down",
+    "added": []
+   },
+   {
+    "title": "Look up when the museum opens tomorrow",
+    "added": []
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1
+    ],
+    [
+     "30|thirty"
+    ],
+    []
+   ],
+   [
+    [
+     2
+    ],
+    [
+     "museum",
+     "tomorrow"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Convert ninety six miles to kilometers."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Convert 90 miles to kilometers",
+    "added": []
+   },
+   {
+    "title": "Convert ninety six miles to kilometers",
+    "added": []
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     "96|ninety six|ninety-six",
+     "kilomet"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Draft a letter to the landlord about the leak.",
+   "Don't print it yet, I have to check the date."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Draft a letter to the landlord",
+    "added": [
+     "don't print it yet"
+    ]
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1
+    ],
+    [
+     "landlord",
+     "leak",
+     "print"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Find my flight confirmation.",
+   "Um, it should be in the travel folder.",
+   "And read me the seat number."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Find my flight confirmation",
+    "added": [
+     "it should be in the travel folder"
+    ]
+   },
+   {
+    "title": "Read me the seat number",
+    "added": []
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     "flight",
+     "seat",
+     "travel"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Open the map.",
+   "And play the rain sounds."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Open the map",
+    "added": []
+   },
+   {
+    "title": "Play the rain sounds",
+    "added": []
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1
+    ],
+    [
+     "map"
+    ],
+    [
+     "rain"
+    ]
+   ],
+   [
+    [
+     2
+    ],
+    [
+     "rain"
+    ],
+    [
+     "map"
+    ]
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Resize the logo to four hundred pixels.",
+   "Not the old logo, the round one."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Resize the logo to 400 pixels",
+    "added": [
+     "Not the old logo, the round one."
+    ]
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1
+    ],
+    [
+     "round",
+     "400|four hundred",
+     "logo"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "words": [
+   "I was thinking about the garden again.",
+   "Anyway, close the paint program.",
+   "My sister called too."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Close the paint program",
+    "added": []
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1
+    ],
+    [
+     "paint"
+    ],
+    [
+     "garden",
+     "sister"
+    ]
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Remind me to water the plants on Thursday.",
+   "I mean Friday.",
+   "At six."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Friday",
+    "added": [
+     "at six"
+    ]
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1
+    ],
+    [
+     "water",
+     "friday",
+     "six|6"
+    ],
+    [
+     "thursday"
+    ]
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Make that one shorter."
+  ],
+  "before": "I read the speech you wrote.",
+  "notes": [
+   {
+    "title": "Make the speech shorter",
+    "added": []
+   }
+  ],
+  "others": [
+   "Write a speech for the retirement party (done)"
+  ],
+  "want": [
+   [
+    [
+     1
+    ],
+    [
+     "speech",
+     "short"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Take a picture of the screen and save it as proof two."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Take a picture of the screen",
+    "added": []
+   },
+   {
+    "title": "Save it as proof",
+    "added": []
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     "proof two|proof 2",
+     "screen"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Dim the lights in the study.",
+   "And add milk to the shopping list."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Dim the lights in the study",
+    "added": []
+   },
+   {
+    "title": "Add milk to the shopping list",
+    "added": []
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1
+    ],
+    [
+     "study"
+    ],
+    [
+     "milk"
+    ]
+   ],
+   [
+    [
+     2
+    ],
+    [
+     "milk"
+    ],
+    [
+     "lights"
+    ]
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Turn on the subtitles.",
+   "What's the weather in Oslo?",
+   "And close the calendar."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Turn on the subtitles",
+    "added": []
+   },
+   {
+    "title": "Look up the weather in Oslo",
+    "added": []
+   },
+   {
+    "title": "Close the calendar",
+    "added": []
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1
+    ],
+    [
+     "subtitles"
+    ],
+    []
+   ],
+   [
+    [
+     2
+    ],
+    [
+     "oslo"
+    ],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [
+     "calendar"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "words": [
+   "Open the budget.",
+   "Tell me what we spent on travel in March."
+  ],
+  "before": "",
+  "notes": [
+   {
+    "title": "Open the budget",
+    "added": []
+   },
+   {
+    "title": "Tell me what we spent on travel in may",
+    "added": []
+   }
+  ],
+  "others": [],
+  "want": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     "budget",
+     "travel",
+     "march"
+    ],
+    [
+     "may"
+    ]
+   ]
+  ]
+ }
+]

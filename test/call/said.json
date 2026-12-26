@@ -1,0 +1,83 @@
+{
+ "seconds": 52.08175,
+ "said": [
+  {
+   "who": "a",
+   "at": 1.0,
+   "end": 5.97,
+   "text": "Good morning everyone. Thanks for joining. I wanted to go over the plan for the garden wall."
+  },
+  {
+   "who": "me",
+   "at": 6.57,
+   "end": 8.51,
+   "text": "Morning. I have the drawings open here."
+  },
+  {
+   "who": "b",
+   "at": 9.21,
+   "end": 13.91,
+   "text": "Great. I looked at the budget last night, and the bricks cost more than we expected."
+  },
+  {
+   "who": "a",
+   "at": 14.41,
+   "end": 16.02,
+   "text": "How much more are we talking about?"
+  },
+  {
+   "who": "b",
+   "at": 16.42,
+   "end": 20.46,
+   "text": "About four hundred dollars, if we keep the curved section by the gate."
+  },
+  {
+   "who": "me",
+   "at": 21.06,
+   "end": 23.71,
+   "text": "I would rather keep the curve and find cheaper bricks."
+  },
+  {
+   "who": "a",
+   "at": 24.21,
+   "end": 27.95,
+   "text": "That makes sense to me. Can you send the new drawings by Thursday afternoon?"
+  },
+  {
+   "who": "me",
+   "at": 28.35,
+   "end": 31.03,
+   "text": "By Thursday afternoon, yes. I can do that."
+  },
+  {
+   "who": "b",
+   "at": 31.63,
+   "end": 39.85,
+   "text": "While you do that, I will ring the supplier and ask about a discount for the whole order, because they offered one last spring."
+  },
+  {
+   "who": "me",
+   "at": 36.85,
+   "end": 38.42,
+   "text": "Ask them about delivery too."
+  },
+  {
+   "who": "a",
+   "at": 41.05,
+   "end": 44.61,
+   "text": "Then we are finished for today. Thank you both, and have a lovely weekend."
+  },
+  {
+   "who": "me",
+   "at": 45.11,
+   "end": 46.24,
+   "text": "You too. Goodbye."
+  },
+  {
+   "who": "me",
+   "at": 47.74,
+   "end": 49.08,
+   "text": "Voice two is Martina."
+  }
+ ]
+}
