@@ -588,7 +588,7 @@ impl Memory {
         let kind = e["type"].as_str().unwrap_or("");
         let keep = match kind {
             "heard" => e["final"].as_bool() == Some(true),
-            "command" | "talk" | "list" | "step" | "message" | "learned" | "error" | "ask" | "remembered" | "forgot" | "paused" | "ready" | "call" => true,
+            "command" | "talk" | "list" | "step" | "message" | "learned" | "error" | "ask" | "remembered" | "forgot" | "paused" | "ready" | "call" | "chat" | "want" => true,
             _ => false,
         };
         if keep {

@@ -6,7 +6,8 @@
   "want": [
    "game|checkers|minesweeper"
   ],
-  "handled": []
+  "handled": [],
+  "reply": false
  },
  {
   "words": "I need a game to play.",
@@ -15,7 +16,8 @@
   "want": [
    "game"
   ],
-  "handled": []
+  "handled": [],
+  "reply": false
  },
  {
   "words": "Man, I want to watch something funny.",
@@ -24,7 +26,8 @@
   "want": [
    "funny"
   ],
-  "handled": []
+  "handled": [],
+  "reply": false
  },
  {
   "words": "I need the phone number of the pharmacy on Elm Street.",
@@ -33,7 +36,8 @@
   "want": [
    "pharmacy"
   ],
-  "handled": []
+  "handled": [],
+  "reply": false
  },
  {
   "words": "I could use a timer for twenty minutes.",
@@ -42,7 +46,8 @@
   "want": [
    "timer"
   ],
-  "handled": []
+  "handled": [],
+  "reply": false
  },
  {
   "words": "I want to see the photos from the beach trip.",
@@ -51,7 +56,8 @@
   "want": [
    "photo"
   ],
-  "handled": []
+  "handled": [],
+  "reply": false
  },
  {
   "words": "Hmm. It is so quiet in here. I want some jazz on.",
@@ -60,7 +66,8 @@
   "want": [
    "jazz"
   ],
-  "handled": []
+  "handled": [],
+  "reply": false
  },
  {
   "words": "I need to know how many cups are in a quart.",
@@ -69,7 +76,8 @@
   "want": [
    "cups"
   ],
-  "handled": []
+  "handled": [],
+  "reply": false
  },
  {
   "words": "The poster looks nice. I need something to draw with on here.",
@@ -83,7 +91,8 @@
   "want": [
    "draw"
   ],
-  "handled": []
+  "handled": [],
+  "reply": false
  },
  {
   "words": "maybe we could go camping some day",
@@ -263,7 +272,8 @@
   ],
   "want": [
    "music"
-  ]
+  ],
+  "reply": false
  },
  {
   "words": "I need it for the taxes.",
@@ -278,5 +288,109 @@
    }
   ],
   "want": []
+ },
+ {
+  "words": "I've been thinking the shed needs paint this summer. Maybe blue.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": true
+ },
+ {
+  "words": "Wood, and it's peeling pretty badly.",
+  "before": "I've been thinking the shed needs paint this summer. Maybe blue. (Steer answered: Blue would suit it. Is the shed wood or metal?)",
+  "tasks": [],
+  "want": [],
+  "handled": [],
+  "outline": "Paint the shed\n  Colour: blue",
+  "reply": true
+ },
+ {
+  "words": "Hey Steer, how are you doing today?",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": true
+ },
+ {
+  "words": "I wonder if we even have a ladder that reaches.",
+  "before": "The shed needs paint this summer.",
+  "tasks": [],
+  "want": [],
+  "handled": [],
+  "outline": "Paint the shed",
+  "reply": true
+ },
+ {
+  "words": "What if the first page had a big photo instead of all that text?",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": true
+ },
+ {
+  "words": "Thanks, that helps a lot.",
+  "before": "Should I scrape it first? (Steer answered: Yes, loose paint has to come off or the new coat will peel too.)",
+  "tasks": [],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": true
+ },
+ {
+  "words": "Nora, dinner is in ten minutes.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": false
+ },
+ {
+  "words": "Yeah, I'll be there at six. Okay, bye.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": false
+ },
+ {
+  "words": "Okay.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": false
+ },
+ {
+  "words": "Hmm, there we go.",
+  "before": "",
+  "tasks": [],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": false
+ },
+ {
+  "words": "Do the photos first.",
+  "before": "",
+  "tasks": [
+   {
+    "title": "Sort the beach photos",
+    "state": "waiting"
+   }
+  ],
+  "want": [],
+  "handled": [],
+  "outline": "",
+  "reply": false
  }
 ]

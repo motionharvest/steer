@@ -114,6 +114,14 @@ Steer's tools are one table, `TOOLS` in `rust/link.rs`: stop listening, show or 
 
 `cargo run --example intent_samples` sends the invented utterances in `test/intent/samples.json` through both live models and checks each change.
 
+## Talking along
+
+Steer talks with you. Words that no reading took for a request are plain talk: an idea, a plan, a worry, a greeting. One second after you stop, Haiku is asked what to say back to them (`rust/chat.txt`), with what was said before, what Steer said back then, the trace and the task list beside them. Its answer is one or two short sentences, spoken aloud: a fact, a point you had not thought of, or one question that helps you decide. Any new word from you before it is spoken makes it worthless, so Steer never talks over a thought you are still having.
+
+A reply is only words and starts no work. Requests are found in what you say, by the same readings as before, and never in what Steer says. So an idea can begin as a statement, be talked over, and become a task when you ask the question that points it somewhere: "the shed needs paint, maybe blue", then "how much would all of that cost me?". What was said and answered stays in view of later readings.
+
+Steer says nothing back to words for another person, to somebody else's words such as a film or a call, to a small sound such as "okay", to a command, or to something you want that it is about to start by itself (see below). When Haiku gives no answer, Steer stays silent. Each reply is in the journal as a `chat` event. `cargo run --example want_samples` checks on the real Haiku which invented words get a reply and which get silence, together with the wants.
+
 ## When a request starts
 
 A request goes on the list and in the trace as soon as it is understood, and starts only once you are done talking about it. Until then Steer listens and maps: what you add to the request changes it, and "never mind" takes it back, with no agent started. A request is ready when one of these happens:

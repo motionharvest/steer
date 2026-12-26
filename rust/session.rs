@@ -875,7 +875,7 @@ fn settle_whole(worker: std::sync::Weak<Worker>, floor: Arc<Floor>, call: std::s
 
 /// Makes a task of what the person said they want, once they have been quiet
 /// for [`wants::WAIT`] (see [`crate::wants`]). It starts as any request does.
-fn start_wants(worker: std::sync::Weak<Worker>, floor: Arc<Floor>, call: std::sync::Weak<OnCall>, mut ask: wants::Ask, emit: Sink) {
+fn start_wants(worker: std::sync::Weak<Worker>, floor: Arc<Floor>, call: std::sync::Weak<OnCall>, mut ask: wants::Ask, mut talk: wants::Ask, emit: Sink) {
     while let (Some(w), Some(c)) = (worker.upgrade(), call.upgrade()) {
         let next = if c.quiet() { Next::Nothing } else { floor.still().map_or(Next::Nothing, |quiet| c.wants.next(quiet)) };
         match next {
@@ -892,6 +892,18 @@ fn start_wants(worker: std::sync::Weak<Worker>, floor: Arc<Floor>, call: std::sy
             Next::Start(titles) => {
                 emit(json!({ "type": "want", "titles": titles, "quiet_ms": wants::WAIT.as_millis() as u64 }));
                 w.add_with_ids(titles).1.wait();
+            }
+            // Talking along: words only, which start nothing. Without an
+            // answer from Haiku, Steer says nothing.
+            Next::AskReply { version, said, handled, before } => {
+                let tasks: Vec<(String, String)> = intent_view(&w.tasks()).into_iter().map(|t| (t.title, t.state)).collect();
+                let reply = wants::replied(&mut talk, &wants::chat_question(&said, &handled, &before, &tasks, &c.trace.outline()));
+                c.wants.reply(version, reply.unwrap_or_default());
+                continue;
+            }
+            Next::Say(text) => {
+                emit(json!({ "type": "chat", "text": text }));
+                c.voice.say(&text);
             }
         }
         drop((w, c));
@@ -1290,7 +1302,7 @@ impl Session {
             let (worker, floor, call, emit) = (Arc::downgrade(&worker), floor.clone(), Arc::downgrade(&call), emit.clone());
             let (w, f, c, e) = (worker.clone(), floor.clone(), call.clone(), emit.clone());
             thread::spawn(move || settle_whole(w, f, c, whole::haiku(), e));
-            thread::spawn(move || start_wants(worker, floor, call, wants::haiku(), emit));
+            thread::spawn(move || start_wants(worker, floor, call, wants::haiku(), wants::talker(), emit));
         }
         let calls = {
             let (call, echo) = (call.clone(), echo.clone());
@@ -1797,7 +1809,8 @@ mod tests {
             // Haiku's own answers to these words are in `test/wants`.
             let ask: wants::Ask = Box::new(|q| Some(if q.contains("I need a game") { r#"{"wants":["Open a game to play, such as checkers or Minesweeper"]}"# } else { r#"{"wants":[]}"# }.into()));
             let (w, f, c, e) = (Arc::downgrade(&worker), floor.clone(), Arc::downgrade(&call), emit.clone());
-            thread::spawn(move || start_wants(w, f, c, ask, e));
+            let talk: wants::Ask = Box::new(|_| Some(r#"{"reply":""}"#.into()));
+            thread::spawn(move || start_wants(w, f, c, ask, talk, e));
         }
         let hearing = Some(flagger);
         for (i, (after, text)) in script.iter().enumerate() {
