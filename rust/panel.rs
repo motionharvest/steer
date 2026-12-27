@@ -25,9 +25,11 @@
 //! - Hovering it says what Steer is doing; dragging it moves it; a right
 //!   click opens its menu: Pause, or Resume while paused, then Show trace and
 //!   Quit Steer, with Not a call above them while Steer takes the user to be
-//!   on one.
-//! - The trace, a tree of what is being talked about, opens beside it in a
-//!   window of its own (see `trace_box.rs`).
+//!   on one. The menu closes on Escape, on a click anywhere else on the
+//!   desktop, and four seconds after the pointer left it.
+//! - The trace, a tree of what is being talked about, is the pill's body: it
+//!   begins at the pill's edge, and the pill squares its corners there. It is
+//!   drawn in a window of its own (see `trace_box.rs`).
 //!
 //! The window around the pill is transparent and lets clicks through
 //! everywhere but the pill itself, and its menu while it shows;
@@ -99,6 +101,11 @@ pub struct Circle {
     /// Whether that menu offers Not a call, settled as it opens so that no
     /// row moves under the pointer.
     menu_call: bool,
+    /// Where that menu was last drawn, in the window.
+    menu_rect: Option<Rect>,
+    /// The desktop says the pointer is off the menu. The window's own word
+    /// for it goes stale, as it hears nothing of a pointer that left it.
+    menu_left: bool,
     /// When a second launch asked to show Steer, so the circle pulses once.
     pub pulse: Option<Instant>,
     /// The last annotation drawn and when it began fading out.
@@ -111,7 +118,7 @@ pub struct Circle {
 
 impl Default for Circle {
     fn default() -> Self {
-        Circle { bars: vec![0.0; BARS], played: vec![0.0; BARS], floor: 0.3, menu_shown: None, menu_call: false, pulse: None, last_note: None, voiced: None, counted: (0, None) }
+        Circle { bars: vec![0.0; BARS], played: vec![0.0; BARS], floor: 0.3, menu_shown: None, menu_call: false, menu_rect: None, menu_left: false, pulse: None, last_note: None, voiced: None, counted: (0, None) }
     }
 }
 
@@ -234,6 +241,24 @@ fn note_with(model: &Model, now: Instant, spoken: bool) -> Option<Note> {
     let said = model.lines.iter().rev().find(|l| l.who == Who::Steer)?;
     let shown = model.speaking || now.duration_since(said.born) < said_for(&said.text);
     shown.then(|| Note { text: said.text.clone(), kind: NoteKind::Said, born: said.born })
+}
+
+impl Circle {
+    pub fn menu_open(&self) -> bool {
+        self.menu_shown.is_some()
+    }
+
+    /// Closes the menu on Escape, or on a press anywhere but on it or on the
+    /// pill, which opens and closes it itself. `pointer` is where the desktop
+    /// has the pointer, from the window's top left, and whether a button is down.
+    pub fn dismiss(&mut self, pointer: Option<(Pos2, bool)>, escape: bool) {
+        let on = |p: Pos2| self.menu_rect.is_some_and(|r| r.contains(p));
+        self.menu_left = pointer.is_some_and(|(p, _)| !on(p));
+        let away = pointer.is_some_and(|(p, down)| down && !on(p) && !Rect::from_center_size(center(Pos2::ZERO), 2.0 * HALF).contains(p));
+        if escape || away {
+            self.menu_shown = None;
+        }
+    }
 }
 
 /// The menu's way out of a call that is none.
@@ -425,7 +450,9 @@ fn draw_wave(painter: &egui::Painter, center: Pos2, heights: &[f32], color: Colo
 /// Draws the pill and its bubble, and reads the pointer on it. `settings` is
 /// whether that window is open, `missing` whether something in it is needed, and
 /// `open` how many requests are not done.
-pub fn draw(ui: &mut egui::Ui, model: &Model, s: &mut Circle, side: Side, settings: bool, missing: bool, open: usize) -> Actions {
+/// `join` is how much of the panel shows on the pill, 0 to 1, negative when it
+/// is over the pill.
+pub fn draw(ui: &mut egui::Ui, model: &Model, s: &mut Circle, side: Side, settings: bool, missing: bool, open: usize, join: f32) -> Actions {
     let ctx = ui.ctx().clone();
     let now = Instant::now();
     let mut actions = Actions::default();
@@ -488,9 +515,16 @@ pub fn draw(ui: &mut egui::Ui, model: &Model, s: &mut Circle, side: Side, settin
         }
     }
 
-    let round = CornerRadius::same(HALF.y as u8);
+    // With the panel on it, the pill is the head of one element: its corners
+    // on that side go square, and it casts no shadow on its own body.
+    let (r, square) = (HALF.y, (HALF.y * (1.0 - join.abs())) as u8);
+    let round = if join > 0.0 {
+        CornerRadius { nw: r as u8, ne: r as u8, sw: square, se: square }
+    } else {
+        CornerRadius { nw: square, ne: square, sw: r as u8, se: r as u8 }
+    };
     let hover = response.hovered() || response.dragged();
-    painter.rect_filled(pill.expand(1.5).translate(Vec2::new(0.0, 1.5)), CornerRadius::same(18), Color32::from_black_alpha(90));
+    painter.rect_filled(pill.expand(1.5).translate(Vec2::new(0.0, 1.5)), CornerRadius::same(18), Color32::from_black_alpha((90.0 * (1.0 - join.abs())) as u8));
     painter.rect_filled(pill, round, SURFACE);
     painter.rect_stroke(pill, round, Stroke::new(1.0, if hover { DIM } else { LINE_STRONG }), egui::StrokeKind::Inside);
 
@@ -594,8 +628,9 @@ pub fn draw(ui: &mut egui::Ui, model: &Model, s: &mut Circle, side: Side, settin
             let rows = menu_rows(model, s.menu_call, muted);
             let rect = Rect::from_min_size(Pos2::new(center.x - menu_size(rows.len()).x / 2.0, center.y + 24.0), menu_size(rows.len()));
             actions.hit.push(rect);
+            s.menu_rect = Some(rect);
             let (hovered, clicked) = menu(ui, "steer-menu", rect, &rows);
-            if hovered {
+            if hovered && !s.menu_left {
                 s.menu_shown = Some(now);
             }
             if let Some(i) = clicked {
@@ -611,6 +646,7 @@ pub fn draw(ui: &mut egui::Ui, model: &Model, s: &mut Circle, side: Side, settin
     }
 
     let moving = raised
+        || s.menu_shown.is_some()
         || s.counted.1.is_some_and(|t| t.elapsed() < Duration::from_millis(700))
         || s.pulse.is_some()
         || s.last_note.as_ref().is_some_and(|(n, seen)| n.born.elapsed() < Duration::from_millis(300) || seen.elapsed() < Duration::from_millis(400))
@@ -817,7 +853,7 @@ mod tests {
             .map(|events| {
                 let mut actions = Actions::default();
                 let mut all = ctx.run_ui(egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(600.0, 600.0))), events, ..Default::default() }, |ui| {
-                    actions = draw(ui, &model, &mut circle, Side::Right, false, false, 0);
+                    actions = draw(ui, &model, &mut circle, Side::Right, false, false, 0, 0.0);
                 });
                 all.textures_delta.clear();
                 actions.microphone

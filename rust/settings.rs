@@ -254,6 +254,8 @@ pub fn show(settings: &Shared, ctx: &egui::Context) {
         .with_decorations(false)
         .with_transparent(true)
         .with_resizable(false)
+        // The trace's panel is kept above other windows, and the settings open over it.
+        .with_always_on_top()
         .with_active(true)
         .with_position(s.at)
         .with_inner_size(vec2(WIDTH + 2.0 * EDGE, 330.0));

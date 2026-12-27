@@ -197,11 +197,23 @@ impl eframe::App for Steer {
             (s.is_open(), s.missing() > 0)
         };
         // A request counts once it has started: until then it is still being made.
-        let count = {
+        let (count, join) = {
             let b = self.trace.lock().unwrap();
-            self.model.tasks.iter().filter(|t| matches!(t.status.as_str(), "waiting" | "working" | "held") && !b.words.held_back(&t.id)).count()
+            (self.model.tasks.iter().filter(|t| matches!(t.status.as_str(), "waiting" | "working" | "held") && !b.words.held_back(&t.id)).count(), b.join)
         };
-        let actions = panel::draw(ui, &self.model, &mut self.s, side, open, missing, count);
+        // The window never has the keyboard and hears no click outside itself,
+        // so the desktop is asked what would close the menu.
+        if let Some(d) = &self.display {
+            let open = self.s.menu_open();
+            d.watch_menu(open);
+            if open {
+                let (escape, press) = d.menu_events();
+                let at = ui.input(|i| i.viewport().inner_rect).map_or(self.at, |r| r.min);
+                let pointer = d.pointer_pressed().map(|((x, y), down)| (egui::pos2(x as f32, y as f32) - at.to_vec2(), down || press));
+                self.s.dismiss(pointer, escape);
+            }
+        }
+        let actions = panel::draw(ui, &self.model, &mut self.s, side, open, missing, count, join);
         let asked = self.ask.swap(false, Ordering::SeqCst) && !open;
         if actions.settings || asked {
             settings::toggle(&self.settings, ui.ctx(), panel::center(self.at) + egui::vec2(0.0, panel::HALF.y));
@@ -256,7 +268,9 @@ impl eframe::App for Steer {
         self.follow_drag(ui.ctx(), &actions);
         // The panel goes by where the pill is, as the desktop may keep its window
         // short of where it was dragged.
-        let at = ui.input(|i| i.viewport().inner_rect).map_or(self.at, |r| r.min);
+        // During a drag it goes by where the pill was just sent, so the two
+        // windows move in the same frame.
+        let at = ui.input(|i| i.viewport().inner_rect).filter(|_| self.drag.is_none()).map_or(self.at, |r| r.min);
         if let Some((item, act)) = trace_box::show(&self.trace, ui.ctx(), &self.model, panel::center(at), actions.voice, self.window) {
             let session = self.session.lock().unwrap().clone();
             match session {

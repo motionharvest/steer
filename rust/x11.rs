@@ -9,7 +9,7 @@
 
 use x11rb::connection::Connection;
 use x11rb::protocol::randr::ConnectionExt as _;
-use x11rb::protocol::xproto::{AtomEnum, ClientMessageEvent, ConnectionExt as _, EventMask, PropMode, Window};
+use x11rb::protocol::xproto::{AtomEnum, ClientMessageEvent, ConnectionExt as _, EventMask, GrabMode, KeyButMask, ModMask, PropMode, Window};
 use x11rb::wrapper::ConnectionExt as _;
 
 /// A rectangle on the screen in pixels.
@@ -334,19 +334,95 @@ mod window_tests {
 pub struct Display {
     conn: x11rb::rust_connection::RustConnection,
     root: Window,
+    /// The Escape key's code, while it is taken from the desktop for a menu.
+    escape: std::cell::Cell<Option<u8>>,
+    /// Whether the desktop is watched for what closes a menu.
+    watching: std::cell::Cell<bool>,
 }
+
+/// Caps Lock and Num Lock, each on or off: a key is taken once for each.
+const LOCKS: [u16; 4] = [0, 2, 16, 2 | 16];
 
 impl Display {
     pub fn open() -> Option<Display> {
         let (conn, screen_num) = x11rb::connect(None).ok()?;
         let root = conn.setup().roots[screen_num].root;
-        Some(Display { conn, root })
+        Some(Display { conn, root, escape: Default::default(), watching: Default::default() })
+    }
+
+    /// The pointer's position on the whole desktop, and whether one of its
+    /// three buttons is held down, whichever window it is over.
+    pub fn pointer_pressed(&self) -> Option<((i32, i32), bool)> {
+        let r = self.conn.query_pointer(self.root).ok()?.reply().ok()?;
+        let buttons = u16::from(KeyButMask::BUTTON1 | KeyButMask::BUTTON2 | KeyButMask::BUTTON3);
+        Some(((r.root_x as i32, r.root_y as i32), u16::from(r.mask) & buttons != 0))
     }
 
     /// The pointer's position on the whole desktop.
     pub fn pointer(&self) -> Option<(i32, i32)> {
-        let r = self.conn.query_pointer(self.root).ok()?.reply().ok()?;
-        Some((r.root_x as i32, r.root_y as i32))
+        Some(self.pointer_pressed()?.0)
+    }
+
+    /// Watches the desktop for what closes a menu, while `on`: takes the Escape
+    /// key, so a window that never has the keyboard still hears it, and asks
+    /// to be told of every button press, whichever window it lands in. Another
+    /// program that already took the key keeps it.
+    pub fn watch_menu(&self, on: bool) {
+        use x11rb::protocol::xinput::{ConnectionExt as _, EventMask as Asked, XIEventMask};
+        const ESCAPE: u32 = 0xff1b;
+        /// Every pointer and keyboard the desktop has.
+        const ALL_MASTERS: u16 = 1;
+        if on == self.watching.get() {
+            return;
+        }
+        self.watching.set(on);
+        let presses = if on { XIEventMask::RAW_BUTTON_PRESS } else { XIEventMask::from(0u32) };
+        let _ = self.conn.xinput_xi_query_version(2, 0).map(|c| c.reply());
+        let _ = self.conn.xinput_xi_select_events(self.root, &[Asked { deviceid: ALL_MASTERS, mask: vec![presses] }]);
+        if let Some(code) = self.escape.take() {
+            self.free_escape(code);
+        }
+        let _ = self.conn.flush();
+        if !on {
+            return;
+        }
+        let setup = self.conn.setup();
+        let (first, count) = (setup.min_keycode, setup.max_keycode - setup.min_keycode + 1);
+        let Some(map) = self.conn.get_keyboard_mapping(first, count).ok().and_then(|c| c.reply().ok()) else { return };
+        let per = map.keysyms_per_keycode.max(1) as usize;
+        let Some(i) = map.keysyms.chunks(per).position(|syms| syms.contains(&ESCAPE)) else { return };
+        let code = first + i as u8;
+        // Escape alone, whatever the two lock keys are at. With another key
+        // held it belongs to the desktop, as Alt and Escape do.
+        let taken = LOCKS.iter().all(|&locks| self.conn.grab_key(false, self.root, ModMask::from(locks), code, GrabMode::ASYNC, GrabMode::ASYNC).ok().is_some_and(|c| c.check().is_ok()));
+        if taken {
+            self.escape.set(Some(code));
+        } else {
+            self.free_escape(code);
+        }
+    }
+
+    fn free_escape(&self, code: u8) {
+        for locks in LOCKS {
+            let _ = self.conn.ungrab_key(code, self.root, ModMask::from(locks));
+        }
+        let _ = self.conn.flush();
+    }
+
+    /// What happened since this was last asked, while the menu is watched for:
+    /// whether Escape was pressed, and whether a button of the pointer was.
+    pub fn menu_events(&self) -> (bool, bool) {
+        use x11rb::protocol::Event;
+        let (mut escape, mut press) = (false, false);
+        while let Ok(Some(event)) = self.conn.poll_for_event() {
+            match event {
+                Event::KeyPress(k) => escape |= Some(k.detail) == self.escape.get(),
+                // Buttons past the third are the wheel.
+                Event::XinputRawButtonPress(b) => press |= b.detail <= 3,
+                _ => {}
+            }
+        }
+        (escape, press)
     }
 
     /// Makes only these rectangles of `window` take the pointer; clicks

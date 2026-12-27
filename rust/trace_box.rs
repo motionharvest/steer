@@ -1,6 +1,7 @@
 //! The panel's window: where the panel is on the desktop, and what is in it.
 //!
-//! The panel hangs from the pill and goes with it. It holds the trace
+//! The panel is the pill's body: it begins at the pill's edge with no gap, as
+//! wide as the pill at least, and goes with it. It holds the trace
 //! (`tree.rs`), and below that what the user is saying and the requests made of
 //! it (`words.rs`). Its window is apart from the pill's, transparent, a little
 //! wider than the panel and as tall as its monitor's free area, so it changes
@@ -27,8 +28,9 @@ const TITLE: &str = "Steer trace";
 /// The least space between the panel and the edges of the free area, which is
 /// also the window's margin round the panel, for its shadow and its slide.
 const EDGE: f32 = 10.0;
-/// Between the pill and the panel.
-const GAP: f32 = 6.0;
+/// Between the pill and the panel: none. They are one element, and the pill's
+/// edge is the line between its head and its body.
+const GAP: f32 = -1.0;
 
 pub struct TraceBox {
     tree: Tree,
@@ -49,6 +51,9 @@ pub struct TraceBox {
     first: Rect,
     /// The part of the window that takes the pointer.
     hit: Vec<x11::Rect>,
+    /// How much of the panel shows on the pill, 0 to 1: under it, or over it
+    /// when negative. The pill squares its corners on that side by as much.
+    pub join: f32,
 }
 
 /// The area holding `p`, or the nearest one to it.
@@ -90,6 +95,7 @@ impl TraceBox {
             around: Rect::NOTHING,
             first: Rect::NOTHING,
             hit: vec![],
+            join: 0.0,
         };
         b.read_areas();
         b.first = b.at_rest();
@@ -173,6 +179,7 @@ impl TraceBox {
             ctx.send_viewport_cmd(ViewportCommand::InnerSize(to.size()));
         }
         self.around = to;
+        self.join = plan.as_ref().map_or(0.0, |p| crate::tree::joined(p.rect, place) * p.shown.clamp(0.0, 1.0) * if p.rect.height() > 2.0 { 1.0 } else { 0.0 });
         let drawn = plan.map(|p| {
             let (rect, tree) = (p.rect.translate(-to.min.to_vec2()), p.tree);
             let over = self.tree.draw(ui, p, to.min, place, now);

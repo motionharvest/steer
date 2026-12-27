@@ -142,6 +142,30 @@ pub struct Place {
     pub at: Pos2,
 }
 
+/// Which side of the pill a panel at `rect` hangs from: 1 when the pill sits on
+/// its top edge, -1 when on its bottom edge, and 0 when the screen's edge has
+/// pushed the panel away from the pill.
+pub fn joined(rect: Rect, place: Place) -> f32 {
+    let under = place.at.y == place.top;
+    match (under, (rect.top() - place.at.y).abs() < 1.0, (rect.bottom() - place.at.y).abs() < 1.0) {
+        (true, true, _) => 1.0,
+        (false, _, true) => -1.0,
+        _ => 0.0,
+    }
+}
+
+/// The panel's corners: square where the pill's own corner continues into it.
+fn corners(rect: Rect, place: Place) -> CornerRadius {
+    let r = crate::panel::HALF.y as u8;
+    let (left, right) = ((rect.left() - place.at.x).abs() < 1.0, (rect.right() - place.at.x - WIDTH).abs() < 1.0);
+    let of = |square: bool| if square { 0 } else { r };
+    match joined(rect, place) {
+        j if j > 0.0 => CornerRadius { nw: of(left), ne: of(right), sw: r, se: r },
+        j if j < 0.0 => CornerRadius { nw: r, ne: r, sw: of(left), se: of(right) },
+        _ => CornerRadius::same(r),
+    }
+}
+
 /// How wide a box of so many columns is.
 pub fn width(columns: usize) -> f32 {
     WIDTH + (columns.max(1) - 1) as f32 * (COLUMN + BETWEEN)
@@ -318,7 +342,7 @@ pub struct Plan {
     pub rect: Rect,
     /// How far it still is from there while it opens and closes.
     slide: f32,
-    shown: f32,
+    pub shown: f32,
     /// The tree's own height in it, and how much of the tree shows.
     pub tree: f32,
     tree_shown: f32,
@@ -791,9 +815,12 @@ impl Tree {
         let right = right.filter(|p| self.open && of_tree.contains(*p) && self.menu.as_ref().is_none_or(|m| !m.rect.contains(*p)));
 
         let painter = ui.painter().clone();
-        painter.rect_filled(rect.translate(Vec2::new(0.0, 2.0)), CornerRadius::same(10), Color32::from_black_alpha((70.0 * shown) as u8));
-        painter.rect_filled(rect, CornerRadius::same(10), fade(Color32::from_rgba_unmultiplied(0x16, 0x19, 0x22, 245), shown));
-        painter.rect_stroke(rect, CornerRadius::same(10), Stroke::new(1.0, fade(LINE_STRONG, shown)), egui::StrokeKind::Inside);
+        // The panel is the pill's own body: where the pill sits on a corner,
+        // that corner is square, and the others are as round as the pill.
+        let round = corners(rect.translate(window.to_vec2() - Vec2::new(0.0, slide)), place);
+        painter.rect_filled(rect.translate(Vec2::new(0.0, 2.0)), round, Color32::from_black_alpha((70.0 * shown) as u8));
+        painter.rect_filled(rect, round, fade(crate::panel::color::SURFACE, shown));
+        painter.rect_stroke(rect, round, Stroke::new(1.0, fade(LINE_STRONG, shown)), egui::StrokeKind::Inside);
 
         let inner = Rect::from_min_max(rect.min + PAD, Pos2::new(rect.right() - PAD.x, rect.top() + PAD.y + view));
         let shown = shown * tree_shown;
